@@ -1,1622 +1,409 @@
 ﻿<!doctype html>
-<html lang="es">
+<html lang="es-AR" class="no-js">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Only Comp — Venta de Equipos Informaticos | Buenos Aires</title>
-    <meta name="description" content="Only Comp: Especialistas en venta de equipos informáticos, soporte técnico de PCs, equipos remanufacturados con garantía y armado de computadoras gaming personalizadas en Buenos Aires.">
-    <meta name="keywords" content="venta de equipos informaticos, soporte tecnico, reparacion PC, pc gaming, equipos remanufacturados, armado PC, servicio tecnico, Buenos Aires, Only Comp">
-    <meta name="author" content="Only Comp">
-    <link rel="canonical" href="https://onlycomp.com.ar/" />
+    <title>Only Comp — Venta de Equipos Informáticos | Buenos Aires</title>
+    <meta name="description" content="Only Comp: venta de PCs remanufacturadas con garantía, reparación y armado de computadoras a medida en Aldo Bonzi, Buenos Aires. Envío gratis pagando con transferencia.">
+    <meta name="theme-color" content="#070b14">
+    <link rel="canonical" href="https://onlycomp.com.ar/">
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://onlycomp.com.ar/" />
-    <meta property="og:title" content="Only Comp — Venta de Equipos Informaticos | Buenos Aires" />
-    <meta property="og:description" content="Only Comp: Especialistas en venta de equipos informáticos, soporte técnico de PCs, equipos remanufacturados con garantía y armado de computadoras gaming personalizadas en Buenos Aires." />
-    <meta property="og:image" content="https://onlycomp.com.ar/assets/images/logo-fondo.png" />
-    <meta property="og:locale" content="es_AR" />
-    <meta property="og:site_name" content="Only Comp" />
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://onlycomp.com.ar/">
+    <meta property="og:title" content="Only Comp — Venta de Equipos Informáticos | Buenos Aires">
+    <meta property="og:description" content="PCs remanufacturadas con garantía, reparación y armado a medida. Envío gratis pagando con transferencia.">
+    <meta property="og:image" content="https://onlycomp.com.ar/assets/images/logo-fondo.png">
+    <meta property="og:locale" content="es_AR">
+    <meta property="og:site_name" content="Only Comp">
+    <meta name="twitter:card" content="summary_large_image">
 
-    <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Only Comp — Venta de Equipos Informaticos | Buenos Aires" />
-    <meta name="twitter:description" content="Only Comp: Especialistas en venta de equipos informáticos, soporte técnico de PCs, equipos remanufacturados con garantía y armado de computadoras gaming personalizadas en Buenos Aires." />
-    <meta name="twitter:image" content="https://onlycomp.com.ar/assets/images/logo-fondo.png" />
+    <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <link rel="apple-touch-icon" href="assets/images/favicon.png">
 
-    <link rel="icon" type="image/x-icon" href="assets/images/favicon.ico">
-
-    <link rel="preconnect" href="https://cdn.jsdelivr.net">
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="assets/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="assets/css/site.css?v=5">
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">
-
-    <link rel="stylesheet" href="./assets/css/critical.css">
-    <link rel="stylesheet" href="./assets/css/style.css">
-    <link rel="stylesheet" href="./assets/css/custom.css">
-    <link rel="stylesheet" href="./assets/css/navigation.css">
-
-    <script src="./assets/js/init.js"></script>
-
-    <style>
-    /* ============================
-       VARIABLES & BASE
-    ============================ */
-    /*
-     * DISENO: Paleta Dark Mode profesional.
-     * --dark / --dark-2 / --dark-3: tres niveles de fondo (de mas oscuro a menos).
-     *   Se usan como capas: --dark = base, --dark-2 = secciones alternas,
-     *   --dark-3 = componentes elevados (no implementado aun, reservado para futuro).
-     * --blue + --blue-l: azul primario (botones, CTAs) y su version clara (iconos, hovers).
-     * --purple: compañero del blue en gradientes diagonales (135deg blue->purple).
-     * --green: estado positivo, punto de "en linea", badges de exito.
-     */
-    :root {
-        --topbar-height: 48px;
-        --dark:   #080d1a;
-        --dark-2: #0d1526;
-        --dark-3: #1a2540;
-        --blue:   #2563eb;
-        --blue-l: #60a5fa;
-        --purple: #7c3aed;
-        --green:  #10b981;
-        --text-muted: rgba(255,255,255,0.45);
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-        background: var(--dark);
-        color: #e2e8f0;
-        font-family: 'ClashDisplay', 'Inter', system-ui, -apple-system, sans-serif;
-        overflow-x: hidden;
-    }
-
-    /* ============================
-       NAVBAR
-    ============================ */
-    /*
-     * DISENO: Transparente en el hero, solido al hacer scroll.
-     *   JS agrega la clase .scrolled cuando scrollY > 50px.
-     *   Sin .scrolled -> fondo transparente (video de fondo visible).
-     *   Con .scrolled -> background rgba oscuro + backdrop-filter blur.
-     * backdrop-filter: blur(20px) = efecto glassmorphism (vidrio esmerilado).
-     *
-     * LINEA ACTIVA (.nav-link::after):
-     *   Empieza con width:0 y crece a 60% con transition -> subrayado animado.
-     *   Se centra con left:50% + transform:translateX(-50%).
-     *   La clase .active la gestiona el scroll spy en JS (ver updateSpy).
-     */
-
-       /* ============================
-       TOP BAR — ENVIO GRATIS
-    ============================ */
-    #topBar {
-        position: fixed;
-        top: 0; left: 0;
-        width: 100%;
-        height: var(--topbar-height);
-        display: flex; align-items: center; justify-content: center;
-        z-index: 1070;
-        background: linear-gradient(90deg, var(--green), var(--blue));
-        color: #fff;
-        text-align: center;
-        padding: 0 2.5rem 0 1rem;
-        font-size: 0.85rem;
-        font-weight: 600;
-        letter-spacing: 0.2px;
-    }
-    #topBar i { vertical-align: -2px; margin-right: 0.35rem; }
-    #topBarClose {
-        position: absolute;
-        right: 0.75rem; top: 50%;
-        transform: translateY(-50%);
-        background: none; border: none;
-        color: #fff; opacity: 0.75;
-        font-size: 1.1rem; line-height: 1;
-        cursor: pointer; padding: 0.2rem;
-    }
-    #topBarClose:hover { opacity: 1; }
-    @media (max-width: 480px) {
-        #topBar { font-size: 0.75rem; padding: 0.5rem 2.2rem 0.5rem 0.6rem; }
-    }
- 
-     .navbar { transition: background 0.4s ease, box-shadow 0.4s ease, top 0.3s ease; }
-    /* Mantener la navbar debajo del topBar: usar la variable --topbar-height */
-    #mainNavbar {
-        position: fixed;
-        top: var(--topbar-height);
-        left: 0;
-        width: 100%;
-        z-index: 1080;
-        background: transparent;
-    }
-    /* .navbar-solid se activa cuando salimos del hero */
-    .navbar-solid {
-        background: rgba(8,13,26,0.97) !important;
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        box-shadow: 0 1px 12px rgba(0,0,0,0.45);
-    }
-    .nav-link {
-        font-weight: 500;
-        font-size: 1rem;
-        letter-spacing: 0.3px;
-        transition: color 0.2s;
-        position: relative;
-    }
-    .nav-link::after {
-        content: '';
-        position: absolute;
-        bottom: 6px; left: 50%;
-        transform: translateX(-50%);
-        width: 0; height: 2px;
-        background: var(--blue-l);
-        border-radius: 2px;
-        transition: width 0.3s;
-    }
-    .nav-link:hover::after, .nav-link.active::after { width: 60%; }
-    .nav-link:hover, .nav-link.active { color: var(--blue-l) !important; }
- 
-    /* ============================
-       SECTION UTILS
-    ============================ */
-    .section-padding { padding: 100px 0; }
-    .section-label {
-        display: inline-block;
-        background: rgba(37,99,235,0.1);
-        color: var(--blue-l);
-        border: 1px solid rgba(37,99,235,0.22);
-        padding: 0.3rem 1rem;
-        border-radius: 50px;
-        font-size: 0.7rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 2.5px;
-        margin-bottom: 0.75rem;
-    }
-    .section-divider {
-        width: 55px; height: 3px;
-        background: linear-gradient(90deg, var(--blue), var(--purple));
-        border-radius: 2px;
-        margin: 0.9rem auto 1.5rem;
-    }
-    .section-divider.left { margin-left: 0; }
- 
-
-    /* ============================
-       HERO
-    ============================ */
-    /*
-     * DISENO: Seccion full-viewport con video de fondo en loop.
-     *   Video con position:fixed crea un efecto parallax natural al scrollear.
-     *   Un div semitransparente encima del video garantiza legibilidad del texto.
-     *   min-height:100vh + display:flex + align-items:center centra el contenido.
-     *
-     * TIPOGRAFIA FLUIDA (.hero-title):
-     *   clamp(2.8rem, 7vw, 5.5rem) -> se adapta al ancho sin media queries.
-     *   Min 2.8rem en movil, max 5.5rem en escritorio, fluido entre ambos.
-     *
-     * TEXTO CON DEGRADADO (.text-gradient):
-     *   background:linear-gradient() definido sobre el elemento de texto.
-     *   -webkit-background-clip:text -> el degradado se recorta a la forma de las letras.
-     *   -webkit-text-fill-color:transparent -> hace visible el degradado de fondo.
-     *
-     * BADGE (.hero-badge): chip con punto verde animado (keyframe pulse-dot).
-     *   El punto usa scale + opacity en loop para simular un indicador "en linea".
-     */
-    #hero {
-        min-height: 100vh;
-        display: flex;
-        align-items: center;
-        padding-top: 80px;
-        position: relative;
-    }
-    .hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        background: rgba(37,99,235,0.08);
-        border: 1px solid rgba(37,99,235,0.18);
-        padding: 0.4rem 1.1rem;
-        border-radius: 50px;
-        font-size: 0.75rem;
-        color: var(--blue-l);
-        margin-bottom: 1.75rem;
-    }
-    .hero-badge .dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse-dot 2s infinite; }
-    @keyframes pulse-dot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.6;transform:scale(1.4)} }
-    .hero-title {
-        font-size: clamp(2.8rem, 7vw, 5.5rem);
-        font-weight: 800;
-        line-height: 1.08;
-        letter-spacing: -1.5px;
-        color: #fff;
-    }
-    .text-gradient {
-        background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-    .hero-desc {
-        font-size: 1.05rem;
-        color: #ffffff;
-        max-width: 650px;
-        margin: 1.5rem auto 2.5rem;
-        line-height: 1.6;
-        display: inline-block;
-        background: rgba(0,0,0,0.45);
-        padding: 0.9rem 1.1rem;
-        border-radius: 0.75rem;
-        text-shadow: 0 1px 2px rgba(0,0,0,0.45);
-        backdrop-filter: blur(4px);
-    }
-    .hero-stats {
-        display: flex;
-        gap: 2.5rem;
-        justify-content: center;
-        margin-top: 3rem;
-        flex-wrap: wrap;
-    }
-    .stat-number { font-size: 2rem; font-weight: 800; color: #fff; line-height: 1; }
-    .stat-label { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 1px; }
-    .hero-scroll {
-        position: absolute;
-        bottom: 2.5rem; left: 50%;
-        transform: translateX(-50%);
-        display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
-        color: rgba(255,255,255,0.25);
-        font-size: 0.68rem; text-transform: uppercase; letter-spacing: 2px;
-        animation: scrollBounce 2.5s ease-in-out infinite;
-    }
-    @keyframes scrollBounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(7px)} }
-
-    /* ============================
-       PRODUCTS
-    ============================ */
-    /*
-     * DISENO: Tarjetas glassmorphism sutiles sobre fondo oscuro.
-     *   background:rgba(255,255,255,0.028) -> casi transparente, funde con el fondo.
-     *   border:1px solid rgba(255,255,255,0.07) -> borde apenas visible (efecto cristal).
-     *   Hover: translateY(-10px) + box-shadow grande -> sensacion de tarjeta flotando.
-     *
-     * FADE EN IMAGEN (.product-img-wrap::after):
-     *   Pseudo-elemento con gradiente transparent -> rgba(oscuro) de abajo hacia arriba.
-     *   Crea la transicion visual suave entre la imagen y el cuerpo de la tarjeta.
-     *
-     * ZEBRA STRIPING en specs:
-     *   :nth-child(even) con opacidad levemente diferente -> legibilidad sin bordes.
-     *
-     * FONDO DE SECCION: linear-gradient con tono azulado en el centro.
-     *   ::before con radial-gradient = circulo de luz decorativo para dar profundidad.
-     */
-    #productos {
-        background: linear-gradient(170deg, var(--dark) 0%, #191640 55%, var(--dark) 100%);
-        position: relative;
-        overflow: hidden;
-    }
-    #productos::before {
-        content: '';
-        position: absolute;
-        top: -250px; left: 50%;
-        transform: translateX(-50%);
-        width: 900px; height: 900px;
-        background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%);
-        pointer-events: none;
-    }
-    .product-card-new {
-        position: relative;
-        background: rgba(255,255,255,0.028);
-        border: 1px solid rgba(255,255,255,0.07);
-        border-radius: 1.5rem;
-        overflow: hidden;
-        transition: all 0.35s cubic-bezier(0.4,0,0.2,1);
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-    }
-    .product-card-new:hover {
-        transform: translateY(-10px);
-        border-color: rgba(96,165,250,0.35);
-        box-shadow: 0 30px 70px rgba(37,99,235,0.22), 0 0 0 1px rgba(96,165,250,0.1);
-    }
-    .product-img-wrap { height: 215px; overflow: hidden; position: relative; }
-    .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-    .product-card-new:hover .product-img-wrap img { transform: scale(1.07); }
-    .product-img-wrap::after {
-        content: '';
-        position: absolute; inset: 0;
-        background: linear-gradient(to bottom, transparent 45%, rgba(8,13,26,0.9) 100%);
-    }
-    .product-badge-wrap { position: absolute; top: 1rem; left: 1rem; z-index: 3; }
-    .product-body { padding: 1.5rem; flex: 1; display: flex; flex-direction: column; }
-    .product-category { font-size: 0.67rem; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--blue-l); margin-bottom: 0.4rem; display: block; }
-    .product-name { font-size: 1.05rem; font-weight: 700; color: #f1f5f9; margin-bottom: 1rem; line-height: 1.4; }
-    .specs-grid-new {
-        display: flex; flex-direction: column;
-        margin-bottom: 1.25rem;
-        border-radius: 0.75rem; overflow: hidden;
-        border: 1px solid rgba(255,255,255,0.06);
-        flex: 1;
-    }
-    .spec-row-new {
-        display: flex; justify-content: space-between; align-items: center;
-        padding: 0.5rem 0.85rem;
-        background: rgba(255,255,255,0.025);
-        font-size: 0.78rem;
-        border-bottom: 1px solid rgba(255,255,255,0.045);
-        gap: 0.5rem;
-    }
-    .spec-row-new:last-child { border-bottom: none; }
-    .spec-row-new:nth-child(even) { background: rgba(255,255,255,0.018); }
-    .spec-key-new { color: rgba(255,255,255,0.4); display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
-    .spec-key-new i { color: var(--blue-l); font-size: 0.82rem; }
-    .spec-val-new { color: #e2e8f0; font-weight: 600; text-align: right; }
-    .product-price-area { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; flex-wrap: wrap; }
-    .price-old { text-decoration: line-through; color: rgba(255,255,255,0.25); font-size: 0.85rem; }
-    .price-current { font-size: 1.5rem; font-weight: 800; color: #fff; }
-    .discount-chip {
-        background: rgba(239,68,68,0.1); color: #f87171;
-        border: 1px solid rgba(239,68,68,0.2);
-        padding: 0.15rem 0.5rem; border-radius: 50px;
-        font-size: 0.7rem; font-weight: 700;
-    }
-    .btn-consultar {
-        display: block; width: 100%;
-        padding: 0.82rem;
-        background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
-        color: #fff !important;
-        font-weight: 700; font-size: 0.85rem;
-        border-radius: 0.75rem; text-align: center;
-        text-decoration: none;
-        transition: all 0.3s; border: none; cursor: pointer;
-    }
-    .btn-consultar:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,99,235,0.4); }
-    .products-cta-box {
-        background: rgba(255,255,255,0.025);
-        border: 1px dashed rgba(96,165,250,0.28);
-        border-radius: 1.5rem;
-        padding: 2.5rem 2rem;
-        text-align: center;
-    }
-
-    /* ============================
-       SERVICES
-    ============================ */
-    /*
-     * DISENO: Cards uniformes con efecto de elevacion en hover.
-     *   height:100% garantiza que todas las cards tengan la misma altura en el grid.
-     *   Icono (.service-icon): gradiente sutil en reposo con borde azul tenue.
-     *   En hover, el icono pasa a gradiente solido blue->purple + icono blanco.
-     *   transition:all 0.3s en el card anima border, shadow, background y transform a la vez.
-     */
-    #services { background: linear-gradient(180deg, var(--dark-2) 0%, var(--dark) 100%); }
-    .service-card {
-        background: rgba(255,255,255,0.025);
-        border: 1px solid rgba(255,255,255,0.07);
-        border-radius: 1.25rem;
-        padding: 2rem 1.75rem;
-        text-align: center;
-        height: 100%;
-        transition: all 0.3s ease;
-    }
-    .service-card:hover {
-        transform: translateY(-7px);
-        border-color: rgba(37,99,235,0.35);
-        box-shadow: 0 24px 55px rgba(37,99,235,0.14);
-        background: rgba(37,99,235,0.04);
-    }
-    .service-icon {
-        width: 64px; height: 64px;
-        border-radius: 1rem;
-        background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(124,58,237,0.12));
-        border: 1px solid rgba(37,99,235,0.18);
-        display: flex; align-items: center; justify-content: center;
-        margin: 0 auto 1.25rem;
-        font-size: 1.6rem; color: var(--blue-l);
-        transition: all 0.3s;
-    }
-    .service-card:hover .service-icon {
-        background: linear-gradient(135deg, #2563eb, #7c3aed);
-        color: #fff; border-color: transparent;
-    }
-    .service-card h5 { color: #f1f5f9; font-weight: 700; margin-bottom: 0.75rem; font-size: 1rem; }
-    .service-card p { color: rgba(255,255,255,0.48); font-size: 0.865rem; line-height: 1.72; margin: 0; }
-
-    /* ============================
-       ABOUT
-    ============================ */
-    /*
-     * DISENO: Layout de dos columnas (imagen izquierda, texto derecha).
-     *   .about-img-wrap::before: pseudo-elemento con gradiente diagonal detras de la imagen.
-     *   Usa inset:-14px para que el marco decorativo asoma alrededor.
-     *   Estadisticas (.about-stat .num): numero con degradado de texto
-     *   (mismo truco que .text-gradient: background-clip + transparent fill).
-     *   .feature-item: display:flex + gap. flex-shrink:0 en el icono evita que se deforme.
-     */
-    #about { background: var(--dark-2); }
-    .about-img-wrap { position: relative; border-radius: 1.5rem; overflow: hidden; }
-    .about-img-wrap img { width: 100%; border-radius: 1.5rem; display: block; }
-    .about-img-wrap::before {
-        content: '';
-        position: absolute; inset: -14px;
-        border-radius: 2rem;
-        background: linear-gradient(135deg, rgba(37,99,235,0.18), rgba(124,58,237,0.18));
-        z-index: -1;
-    }
-    .about-stat {
-        background: rgba(255,255,255,0.035);
-        border: 1px solid rgba(255,255,255,0.08);
-        border-radius: 1rem;
-        padding: 1.2rem 1.4rem;
-    }
-    .about-stat .num {
-        font-size: 1.9rem; font-weight: 800;
-        background: linear-gradient(135deg, #60a5fa, #a78bfa);
-        -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-        background-clip: text; line-height: 1;
-    }
-    .about-stat .lbl { font-size: 0.72rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; margin-top: 0.25rem; }
-    .feature-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
-    .feature-icon {
-        width: 44px; height: 44px; border-radius: 0.75rem;
-        background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(124,58,237,0.12));
-        border: 1px solid rgba(37,99,235,0.18);
-        display: flex; align-items: center; justify-content: center;
-        flex-shrink: 0; color: var(--blue-l); font-size: 1.15rem;
-    }
-    .feature-item h6 { color: #f1f5f9; font-weight: 700; margin-bottom: 0.25rem; font-size: 0.95rem; }
-    .feature-item p { color: rgba(255,255,255,0.48); font-size: 0.845rem; line-height: 1.68; margin: 0; }
-
-    /* ============================
-       CONTACT
-    ============================ */
-    /*
-     * DISENO: Formulario glassmorphism + tarjeta de informacion lateral.
-     *   Inputs con rgba muy bajo -> se integran al fondo oscuro visualmente.
-     *   Focus ring: box-shadow 0 0 0 3px rgba(blue,0.1) -> accesible sin outline nativo.
-     *   #formMessage: oculto con .d-none, JS le agrega .alert-success o .alert-danger.
-     *
-     * ANTI-SPAM (ver enviar.php + config.php):
-     *   Token CSRF: generado en JS al cargar, validado en PHP al recibir el POST.
-     *   Honeypot: campo #website oculto con display:none. Si tiene valor -> es un bot.
-     *   Tiempo minimo: sessionStorage guarda el momento de carga. Si el formulario
-     *   se envia en menos de 3 segundos -> rechazado (los bots son instantaneos).
-     *
-     * #contact::after: radial-gradient decorativo en la esquina inferior-derecha.
-     */
-    #contact {
-        background: linear-gradient(160deg, var(--dark) 0%, #191640 55%, var(--dark) 100%);
-        position: relative; overflow: hidden;
-    }
-    #contact::after {
-        content: '';
-        position: absolute; bottom: -150px; right: -150px;
-        width: 550px; height: 550px;
-        background: radial-gradient(circle, rgba(124,58,237,0.07) 0%, transparent 70%);
-        pointer-events: none;
-    }
-    .contact-form-wrap {
-        background: rgba(255,255,255,0.025);
-        border: 1px solid rgba(255,255,255,0.07);
-        border-radius: 1.5rem;
-        padding: 2.5rem;
-    }
-    .contact-form-wrap label { color: rgba(255,255,255,0.65); font-size: 0.82rem; font-weight: 600; margin-bottom: 0.4rem; display: block; }
-    .contact-form-wrap .form-control {
-        background: rgba(255,255,255,0.045);
-        border: 1px solid rgba(255,255,255,0.09);
-        color: #e2e8f0; border-radius: 0.75rem;
-        padding: 0.82rem 1rem; transition: all 0.2s;
-    }
-    .contact-form-wrap .form-control::placeholder { color: rgba(255,255,255,0.22); }
-    .contact-form-wrap .form-control:focus {
-        background: rgba(255,255,255,0.065);
-        border-color: rgba(37,99,235,0.5);
-        box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
-        color: #e2e8f0;
-    }
-    .btn-enviar {
-        background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
-        border: none; color: #fff;
-        padding: 0.9rem 2rem; border-radius: 0.75rem;
-        font-weight: 700; transition: all 0.3s;
-        width: 100%; font-size: 0.95rem; cursor: pointer;
-    }
-    .btn-enviar:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(37,99,235,0.4); color: #fff; }
-    .btn-enviar:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
-    
-    /* Mensaje del formulario */
-    #formMessage {
-        padding: 0.875rem 1rem;
-        border-radius: 0.5rem;
-        font-size: 0.9rem;
-        margin-top: 0.5rem;
-        font-weight: 500;
-    }
-    #formMessage.alert-success {
-        background: rgba(16,185,129,0.15);
-        border: 1px solid rgba(16,185,129,0.3);
-        color: #10b981;
-    }
-    #formMessage.alert-danger {
-        background: rgba(239,68,68,0.15);
-        border: 1px solid rgba(239,68,68,0.3);
-        color: #ef4444;
-    }
-    
-    .contact-info-card {
-        background: rgba(255,255,255,0.025);
-        border: 1px solid rgba(255,255,255,0.07);
-        border-radius: 1.5rem;
-        padding: 2rem;
-        height: 100%;
-    }
-    .contact-info-item {
-        display: flex; align-items: flex-start; gap: 1rem;
-        padding: 1rem 0;
-        border-bottom: 1px solid rgba(255,255,255,0.06);
-    }
-    .contact-info-item:last-child { border-bottom: none; }
-    .contact-info-icon {
-        width: 42px; height: 42px; border-radius: 0.75rem;
-        background: linear-gradient(135deg, rgba(37,99,235,0.12), rgba(124,58,237,0.12));
-        border: 1px solid rgba(37,99,235,0.18);
-        display: flex; align-items: center; justify-content: center;
-        flex-shrink: 0; color: var(--blue-l); font-size: 1.1rem;
-    }
-    .contact-info-item h6 { color: #f1f5f9; font-weight: 700; margin-bottom: 0.2rem; font-size: 0.87rem; }
-    .contact-info-item p { color: rgba(255,255,255,0.42); font-size: 0.82rem; margin: 0; line-height: 1.55; }
-    .contact-trust {
-        background: rgba(16,185,129,0.06);
-        border: 1px solid rgba(16,185,129,0.15);
-        border-radius: 0.875rem;
-        padding: 1rem 1.25rem;
-        text-align: center;
-        margin-top: 1.5rem;
-    }
-
-    /* ============================
-       FOOTER
-    ============================ */
-    footer {
-        background: var(--dark);
-        border-top: 1px solid rgba(255,255,255,0.06);
-    }
-    .footer-link {
-        color: rgba(255,255,255,0.38);
-        font-size: 0.875rem;
-        text-decoration: none;
-        transition: color 0.2s;
-    }
-    .footer-link:hover { color: var(--blue-l); }
-    .social-icon {
-        color: rgba(255,255,255,0.3);
-        font-size: 1.25rem;
-        transition: color 0.2s, transform 0.2s;
-    }
-    .social-icon:hover { color: var(--blue-l); transform: translateY(-2px); }
-
-    /* ============================
-       WHATSAPP WIDGET
-    ============================ */
-    .wa-widget {
-        position: fixed; bottom: 28px; right: 28px;
-        z-index: 999;
-        display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
-    }
-    .whatsapp-float {
-        width: 56px; height: 56px;
-        background: #25d366; color: #fff;
-        border: none; cursor: pointer;
-        border-radius: 50%;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 1.65rem;
-        box-shadow: 0 4px 22px rgba(37,211,102,0.38);
-        transition: all 0.3s;
-        opacity: 0; visibility: hidden;
-        transform: scale(0.8) translateY(20px);
-        position: relative; padding: 0; outline: none;
-    }
-    .whatsapp-float.show {
-        opacity: 1; visibility: visible;
-        transform: scale(1) translateY(0);
-    }
-    .whatsapp-float:hover, .whatsapp-float:focus {
-        background: #128c7e; color: #fff;
-        transform: scale(1.1) translateY(0);
-        box-shadow: 0 6px 30px rgba(37,211,102,0.5);
-    }
-    .whatsapp-float i {
-        animation: pulse-whatsapp 2s ease-in-out infinite;
-        pointer-events: none;
-    }
-    .wa-popup {
-        background: #fff;
-        border-radius: 16px;
-        box-shadow: 0 8px 40px rgba(0,0,0,0.2);
-        width: 280px; overflow: hidden;
-        opacity: 0; visibility: hidden;
-        transform: scale(0.9) translateY(10px);
-        transform-origin: bottom right;
-        transition: opacity 0.25s, transform 0.25s, visibility 0.25s;
-    }
-    .wa-popup.open {
-        opacity: 1; visibility: visible;
-        transform: scale(1) translateY(0);
-    }
-    .wa-popup-header {
-        background: #25d366;
-        padding: 14px 16px;
-        display: flex; align-items: center; gap: 10px;
-        color: #fff;
-    }
-    .wa-popup-avatar {
-        width: 40px; height: 40px;
-        background: rgba(255,255,255,0.25);
-        border-radius: 50%;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 1.2rem; flex-shrink: 0;
-    }
-    .wa-popup-info { flex: 1; }
-    .wa-popup-name { display: block; font-weight: 700; font-size: 0.95rem; }
-    .wa-popup-status { font-size: 0.72rem; opacity: 0.85; }
-    .wa-popup-close {
-        background: none; border: none; color: #fff;
-        font-size: 1.3rem; cursor: pointer; padding: 0;
-        opacity: 0.8; transition: opacity 0.2s; line-height: 1;
-    }
-    .wa-popup-close:hover { opacity: 1; }
-    .wa-popup-body { padding: 14px; background: #ece5dd; }
-    .wa-popup-bubble {
-        background: #fff;
-        border-radius: 0 12px 12px 12px;
-        padding: 10px 12px; max-width: 92%;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-    }
-    .wa-popup-bubble p { margin: 0 0 4px; font-size: 0.88rem; color: #333; line-height: 1.45; }
-    .wa-bubble-time { font-size: 0.68rem; color: #999; }
-    .wa-popup-footer { padding: 10px 14px; background: #fff; }
-    .wa-popup-btn {
-        display: flex; align-items: center; justify-content: center; gap: 8px;
-        background: #25d366; color: #fff;
-        border-radius: 24px; padding: 10px;
-        text-decoration: none; font-weight: 600; font-size: 0.88rem;
-        transition: background 0.2s;
-    }
-    .wa-popup-btn:hover { background: #128c7e; color: #fff; }
-    @keyframes pulse-whatsapp {
-        0%, 100% { transform: scale(1); }
-        50% { transform: scale(1.1); }
-    }
-
-    /* ============================
-       REVEAL ANIMATIONS
-    ============================ */
-    .reveal {
-        opacity: 0;
-        transform: translateY(28px);
-        transition: opacity 0.65s ease, transform 0.65s ease;
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-d1 { transition-delay: 0.1s; }
-    .reveal-d2 { transition-delay: 0.2s; }
-    .reveal-d3 { transition-delay: 0.3s; }
-
-    /* ============================
-       RESPONSIVE
-    ============================ */
-    @media (max-width: 991px) {
-        .section-padding { padding: 70px 0; }
-        .hero-stats { gap: 1.5rem; }
-        #navbarNav {
-            background: rgba(8,13,26,0.98);
-            border-radius: 1rem;
-            padding: 1rem 1.25rem;
-            margin-top: 0.5rem;
-            border: 1px solid rgba(255,255,255,0.07);
-        }
-    }
-    @media (max-width: 575px) {
-        .hero-stats { gap: 1.25rem; }
-        .stat-number { font-size: 1.6rem; }
-        .contact-form-wrap, .contact-info-card { padding: 1.5rem; }
-    }
-    </style>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ComputerStore",
+        "name": "Only Comp",
+        "url": "https://onlycomp.com.ar/",
+        "logo": "https://onlycomp.com.ar/assets/images/logo-only.png",
+        "image": "https://onlycomp.com.ar/assets/images/logo-fondo.png",
+        "description": "Venta de PCs remanufacturadas con garantía, reparación y armado de computadoras a medida.",
+        "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Aldo Bonzi",
+            "addressRegion": "Buenos Aires",
+            "addressCountry": "AR"
+        },
+        "openingHoursSpecification": [
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "18:00" },
+            { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" }
+        ]
+    }
+    </script>
+    <script defer src="assets/js/site.js?v=5"></script>
 </head>
 
-
 <body>
+    <a class="sr-only skip" href="#productos">Saltar al contenido</a>
 
-      <!-- BARRA ENVIO GRATIS -->
-    <div id="topBar">
-        <i class="ri-truck-line"></i>Envío gratis pagando con transferencia bancaria
-        <button id="topBarClose" aria-label="Cerrar">&times;</button>
+    <!-- BARRA ENVÍO GRATIS -->
+    <div class="topbar" id="topbar">
+        <i class="ri-truck-line" aria-hidden="true"></i>
+        <span><strong>Envío gratis</strong> pagando con transferencia bancaria</span>
+        <button class="topbar-close" id="topbarClose" aria-label="Cerrar aviso"><i class="ri-close-line"></i></button>
     </div>
 
-
-    <!-- NAVBAR -->
-    <nav class="navbar navbar-expand-lg" id="mainNavbar">
+    <!-- HEADER -->
+    <header class="header" id="header">
         <div class="container">
-            <div class="d-flex align-items-center gap-2">
-                <img src="./assets/images/logo-only.png" alt="Only Comp" style="width:60px;height:60px;object-fit:cover;border-radius:50%;">
-                <a class="navbar-brand text-white fw-bold fs-4 mb-0" href="#hero">Only Comp</a>
-            </div>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Menú" style="filter:invert(1);">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto me-3">
-                    <li class="nav-item"><a class="nav-link text-light px-3" href="#hero">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link text-light px-3" href="#productos">Productos</a></li>
-                    <li class="nav-item"><a class="nav-link text-light px-3" href="#services">Servicios</a></li>
-                    <li class="nav-item"><a class="nav-link text-light px-3" href="#about">Nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link text-light px-3" href="#contact">Contacto</a></li>
+            <a class="brand" href="#inicio" aria-label="Only Comp — inicio">
+                <img src="assets/images/logo-only.png" alt="" width="46" height="46">
+                Only Comp
+            </a>
+            <nav class="nav" id="nav" aria-label="Principal">
+                <ul>
+                    <li><a href="#productos">Productos</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#como-comprar">Cómo comprar</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
                 </ul>
-                <a href="#contact" class="btn btn-outline-light px-4 rounded-pill fw-semibold" style="font-size:0.88rem;">Pedir Presupuesto</a>
-            </div>
+            </nav>
+            <a class="btn btn-wa header-cta" href="#contacto" data-wa><i class="ri-whatsapp-line"></i> WhatsApp</a>
+            <button class="nav-toggle" id="navToggle" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><i class="ri-menu-line"></i></button>
         </div>
-    </nav>
+    </header>
 
-    <!-- HERO -->
-    <section id="hero">
-        <video autoplay muted loop playsinline class="position-fixed w-100" style="top:0;left:0;height:100vh;object-fit:cover;z-index:-2;" id="heroVideo">
-            <source src="./assets/images/home-onlycomp.mp4" type="video/mp4">
-        </video>
-        <div class="position-fixed top-0 start-0 w-100" style="height:100vh;background:rgba(8,13,26,0.72);z-index:-1;"></div>
-
-        <div class="container position-relative text-center" style="z-index:2;">
-            <div class="row justify-content-center">
-                <div class="col-lg-9 col-xl-8">
-                    <div class="hero-badge">
-                        <span class="dot"></span>
-                        Especialistas en informática · Buenos Aires
-                    </div>
-                    <h1 class="hero-title mb-0">
-                        Solo <span class="text-gradient">los mejores</span><br>equipos para vos
-                    </h1>
-                    <p class="hero-desc">
-                        Reparación de PCs, equipos remanufacturados con garantía y armado de computadoras a medida. Más de 10 años de experiencia en el mercado.
-                    </p>
-                    <div class="d-flex justify-content-center gap-3 flex-wrap">
-                        <a href="#productos" class="btn btn-lg px-5 py-3 fw-bold rounded-pill" style="background:linear-gradient(135deg,#2563eb,#7c3aed);border:none;box-shadow:0 0 25px rgba(37,99,235,0.35);color:#fff;">
-                            Ver Productos
-                        </a>
-                        <a href="#contact" class="btn btn-outline-light btn-lg px-5 py-3 fw-semibold rounded-pill" style="border-width:1.5px;">
-                            Pedir Presupuesto
-                        </a>
-                    </div>
-                    <div class="hero-stats">
-                        <div class="stat-item">
-                            <div class="stat-number">+10</div>
-                            <div class="stat-label">Años de experiencia</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">500+</div>
-                            <div class="stat-label">Equipos reparados</div>
-                        </div>
-                        <div class="stat-item">
-                            <div class="stat-number">3 meses</div>
-                            <div class="stat-label">Garantía incluida</div>
-                        </div>
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="inicio">
+            <div class="hero-media" aria-hidden="true">
+                <video id="heroVideo" data-src="assets/images/home-onlycomp.mp4" muted loop playsinline preload="none"></video>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <span class="eyebrow"><span class="dot"></span> Aldo Bonzi · Buenos Aires</span>
+                    <h1>Solo <span class="accent">los mejores</span> equipos para vos</h1>
+                    <p class="hero-lead">PCs remanufacturadas con garantía, reparación de computadoras y armado a medida. Más de 10 años de experiencia en el mercado.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary btn-lg" href="#productos">Ver equipos <i class="ri-arrow-right-line"></i></a>
+                        <a class="btn btn-ghost btn-lg" href="#contacto" data-wa="¡Hola Only Comp! Quisiera pedir un presupuesto."><i class="ri-whatsapp-line"></i> Pedir presupuesto</a>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-
-    <!-- PRODUCTOS -->
-    <section id="productos" class="section-padding">
-        <div class="container">
-            <div class="text-center mb-5 reveal">
-                <span class="section-label">Catálogo</span>
-                <h2 class="display-5 fw-bold text-white mt-2">Productos Destacados</h2>
-                <div class="section-divider"></div>
-                <p style="color:rgba(255,255,255,0.5);max-width:580px;margin:0 auto;">Equipos de alta calidad con garantía y soporte incluido. ¡También armamos a medida!</p>
-            </div>
-
-                  <!-- BANNER ENVIO GRATIS POR TRANSFERENCIA -->
-            <div class="row justify-content-center mb-5 reveal">
-                <div class="col-lg-9">
-                    <div style="background: linear-gradient(135deg, rgba(16,185,129,0.12), rgba(37,99,235,0.12)); border: 1px solid rgba(16,185,129,0.35); border-radius: 1rem; padding: 1.1rem 1.6rem; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; justify-content: center; text-align: center;">
-                        <i class="ri-truck-line" style="font-size: 1.8rem; color: var(--green);"></i>
-                        <span style="color:#fff; font-weight:600; font-size:1.40rem;">
-                             <strong>Envío gratis</strong> abonando con <strong>transferencia bancaria</strong>
-                        </span>
-                    </div>
+        <!-- PRODUCTOS -->
+        <section class="section" id="productos">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="kicker">Catálogo</span>
+                    <h2>Equipos <span class="grad-text">disponibles</span></h2>
+                    <p>PCs de oficina y hogar revisadas, probadas y con garantía. Consultá stock por WhatsApp y te respondemos en el día.</p>
                 </div>
-            </div>
 
-            <!-- PRIMERA FILA DE PRODUCTOS -->
-            <div class="row g-4 justify-content-center">
+                <!--
+                    Para agregar un producto: copiá un <article class="product"> completo y cambiá
+                    imagen, etiqueta, specs, precio y el texto de data-wa (mensaje precargado de WhatsApp).
+                    Etiquetas disponibles: tag-sale (rojo), tag-hot (amarillo), tag-new (verde), tag-best (azul).
+                -->
+                <div class="product-grid">
 
-                <!-- PC Remanufacturada Dell -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="product-card-new">
-                        <div class="product-badge-wrap">
-                            <span class="badge bg-danger fw-bold px-3 py-2 rounded-pill">-15% OFF</span>
-                        </div>
-                        <div class="product-img-wrap">
-                            <img src="/assets/images/dellcompu.png" alt="PC Dell OptiPlex 7070">
+                    <article class="product reveal">
+                        <div class="product-media">
+                            <span class="tag tag-sale">-16% OFF</span>
+                            <img src="assets/images/dellcompu.png" alt="PC de escritorio Dell OptiPlex" width="1024" height="1024">
                         </div>
                         <div class="product-body">
-                            <span class="product-category">Oficina / Hogar</span>
-                            <h4 class="product-name">PC Dell - HP - LENOVO</h4>
-                            <div class="specs-grid-new">
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-cpu-line"></i> Procesador</span>
-                                    <span class="spec-val-new">Intel i5 2da/3ra Generación</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-hard-drive-2-line"></i> RAM</span>
-                                    <span class="spec-val-new">16GB DDR3</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-database-line"></i> Almacenamiento</span>
-                                    <span class="spec-val-new">500 GB HDD</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-shield-check-line"></i> Garantía</span>
-                                    <span class="spec-val-new">3 meses</span>
-                                </div>
+                            <span class="product-brand">Dell · HP · Lenovo</span>
+                            <h3>PC i5 · 16 GB · 500 GB</h3>
+                            <ul class="specs">
+                                <li><i class="ri-cpu-line"></i> Intel Core i5 2da/3ra gen.</li>
+                                <li><i class="ri-ram-2-line"></i> 16 GB DDR3</li>
+                                <li><i class="ri-hard-drive-3-line"></i> 500 GB HDD</li>
+                                <li><i class="ri-shield-check-line"></i> 3 meses de garantía</li>
+                            </ul>
+                            <div class="price">
+                                <span class="price-now">$210.000</span>
+                                <span class="price-was">$250.000</span>
                             </div>
-                            <div class="product-price-area">
-                                <span class="price-old">$250.000</span>
-                                <span class="price-current">$210.000</span>
-                                <span class="discount-chip">-16%</span>
-                            </div>
-                            <a href="#contact" class="btn-consultar">
-                                <i class="ri-message-3-line me-2"></i>Solicitar Presupuesto
-                            </a>
+                            <a class="btn btn-wa btn-block" href="#contacto" data-wa="¡Hola Only Comp! Me interesa la PC i5 2da/3ra gen · 16 GB · 500 GB HDD ($210.000). ¿Tienen stock?"><i class="ri-whatsapp-line"></i> Consultar</a>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- PC Gaming Ryzen 5 -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="product-card-new">
-                        <div class="product-badge-wrap">
-                            <span class="badge bg-success fw-bold px-3 py-2 rounded-pill"><i class="ri-check-line me-1"></i>Disponible</span>
-                        </div>
-                        <div class="product-img-wrap">
-                            <img src="/assets/images/pclenovo.png" alt="PC Dell OptiPlex 7010">
+                    <article class="product reveal">
+                        <div class="product-media">
+                            <span class="tag tag-new">Disponible</span>
+                            <img src="assets/images/pclenovo.png" alt="PC de escritorio remanufacturada" width="1024" height="1024">
                         </div>
                         <div class="product-body">
-                            <span class="product-category">Oficina / Hogar</span>
-                            <h4 class="product-name">PC Dell - HP - LENOVO</h4>
-                            <div class="specs-grid-new">
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-cpu-line"></i> Procesador</span>
-                                    <span class="spec-val-new">Intel i5 2da/3ra Generación</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-hard-drive-2-line"></i> RAM</span>
-                                    <span class="spec-val-new">16GB DDR3</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-database-line"></i> Almacenamiento</span>
-                                    <span class="spec-val-new">248 GB SSD</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-shield-check-line"></i> Garantía</span>
-                                    <span class="spec-val-new">3 meses</span>
-                                </div>
+                            <span class="product-brand">Dell · HP · Lenovo</span>
+                            <h3>PC i5 · 16 GB · SSD</h3>
+                            <ul class="specs">
+                                <li><i class="ri-cpu-line"></i> Intel Core i5 2da/3ra gen.</li>
+                                <li><i class="ri-ram-2-line"></i> 16 GB DDR3</li>
+                                <li><i class="ri-hard-drive-3-line"></i> 248 GB SSD</li>
+                                <li><i class="ri-shield-check-line"></i> 3 meses de garantía</li>
+                            </ul>
+                            <div class="price">
+                                <span class="price-now">$290.000</span>
                             </div>
-                            <div class="product-price-area">
-                                <span class="price-current">$290.000</span>
-                            </div>
-                            <a href="#contact" class="btn-consultar">
-                                <i class="ri-message-3-line me-2"></i>Solicitar Presupuesto
-                            </a>
+                            <a class="btn btn-wa btn-block" href="#contacto" data-wa="¡Hola Only Comp! Me interesa la PC i5 2da/3ra gen · 16 GB · SSD ($290.000). ¿Tienen stock?"><i class="ri-whatsapp-line"></i> Consultar</a>
                         </div>
-                    </div>
-                </div>
+                    </article>
 
-                <!-- Monitor LG 24" -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="product-card-new">
-                        <div class="product-badge-wrap">
-                            <span class="badge bg-warning text-dark fw-bold px-3 py-2 rounded-pill"><i class="ri-fire-line me-1"></i>Oferta</span>
-                        </div>
-                        <div class="product-img-wrap">
-                            <img src="/assets/images/pcdell.png" alt="PC Dell - HP - LENOVO">
+                    <article class="product reveal">
+                        <div class="product-media">
+                            <span class="tag tag-hot">Oferta</span>
+                            <img src="assets/images/pcdell.png" alt="PC de escritorio Dell OptiPlex sobre escritorio" width="1024" height="1024">
                         </div>
                         <div class="product-body">
-                            <span class="product-category">Oficina / Hogar</span>
-                            <h4 class="product-name">PC Dell - HP - LENOVO</h4>
-                            <div class="specs-grid-new">
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-tv-line"></i> Procesador</span>
-                                    <span class="spec-val-new">Intel Core i5 4ta Generación</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-refresh-line"></i> RAM</span>
-                                    <span class="spec-val-new">16 GB DDR3</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-hd-line"></i> Almacenamiento</span>
-                                    <span class="spec-val-new">500 GB HDD</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-hdmi-line"></i> Garantía</span>
-                                    <span class="spec-val-new">3 meses</span>
-                                </div>
+                            <span class="product-brand">Dell · HP · Lenovo</span>
+                            <h3>PC i5 4ta gen · 16 GB</h3>
+                            <ul class="specs">
+                                <li><i class="ri-cpu-line"></i> Intel Core i5 4ta gen.</li>
+                                <li><i class="ri-ram-2-line"></i> 16 GB DDR3</li>
+                                <li><i class="ri-hard-drive-3-line"></i> 500 GB HDD</li>
+                                <li><i class="ri-shield-check-line"></i> 3 meses de garantía</li>
+                            </ul>
+                            <div class="price">
+                                <span class="price-now">$250.000</span>
                             </div>
-                            <div class="product-price-area">
-                                <!-- <span class="price-old">$220,000</span> -->
-                                <span class="price-current">$250.000</span>
-                                <!-- <span class="discount-chip">-18%</span> -->
-                            </div>
-                            <a href="#contact" class="btn-consultar">
-                                <i class="ri-message-3-line me-2"></i>Solicitar Presupuesto
-                            </a>
+                            <a class="btn btn-wa btn-block" href="#contacto" data-wa="¡Hola Only Comp! Me interesa la PC i5 4ta gen · 16 GB · 500 GB HDD ($250.000). ¿Tienen stock?"><i class="ri-whatsapp-line"></i> Consultar</a>
                         </div>
-                    </div>
-                </div>
-            </div>
+                    </article>
 
-            <!-- SEGUNDA FILA DE PRODUCTOS -->
-            <div class="row g-4 justify-content-center mt-2">
-
-                <!-- Notebook Lenovo ThinkPad -->
-                <div class="col-lg-4 col-md-6">
-                    <div class="product-card-new">
-                        <div class="product-badge-wrap">
-                            <span class="badge bg-info text-white fw-bold px-3 py-2 rounded-pill"><i class="ri-star-line me-1"></i>Recomendado</span>
-                        </div>
-                        <div class="product-img-wrap">
-                            <img src="/assets/images/pclenovo.png" alt="Lenovo ThinkPad">
+                    <article class="product reveal">
+                        <div class="product-media">
+                            <span class="tag tag-best">Más económica</span>
+                            <img src="assets/images/pclenovo.png" alt="PC de escritorio remanufacturada" width="1024" height="1024">
                         </div>
                         <div class="product-body">
-                            <span class="product-category">Oficina / Hogar</span>
-                            <h4 class="product-name">PC Dell - HP - LENOVO</h4>
-                            <div class="specs-grid-new">
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-cpu-line"></i> Procesador</span>
-                                    <span class="spec-val-new">Intel i5 2da/3ra Generación</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-hard-drive-2-line"></i> RAM</span>
-                                    <span class="spec-val-new">8GB DDR3</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-database-line"></i> Almacenamiento</span>
-                                    <span class="spec-val-new">500 GB HDD</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-computer-line"></i> Garantía</span>
-                                    <span class="spec-val-new">3 meses</span>
-                                </div>
+                            <span class="product-brand">Dell · HP · Lenovo</span>
+                            <h3>PC i5 · 8 GB · 500 GB</h3>
+                            <ul class="specs">
+                                <li><i class="ri-cpu-line"></i> Intel Core i5 2da/3ra gen.</li>
+                                <li><i class="ri-ram-2-line"></i> 8 GB DDR3</li>
+                                <li><i class="ri-hard-drive-3-line"></i> 500 GB HDD</li>
+                                <li><i class="ri-shield-check-line"></i> 3 meses de garantía</li>
+                            </ul>
+                            <div class="price">
+                                <span class="price-now">$180.000</span>
                             </div>
-                            <div class="product-price-area">
-                                <!-- <span class="price-old">$780,000</span> -->
-                                <span class="price-current">$180.000</span>
-                                <!-- <span class="discount-chip">-17%</span> -->
-                            </div>
-                            <a href="#contact" class="btn-consultar">
-                                <i class="ri-message-3-line me-2"></i>Solicitar Presupuesto
-                            </a>
+                            <a class="btn btn-wa btn-block" href="#contacto" data-wa="¡Hola Only Comp! Me interesa la PC i5 2da/3ra gen · 8 GB · 500 GB HDD ($180.000). ¿Tienen stock?"><i class="ri-whatsapp-line"></i> Consultar</a>
                         </div>
-                    </div>
+                    </article>
+
                 </div>
 
-                <!-- Kit Gaming RGB -->
-                <!-- <div class="col-lg-4 col-md-6">
-                    <div class="product-card-new">
-                        <div class="product-badge-wrap">
-                            <span class="badge bg-primary text-white fw-bold px-3 py-2 rounded-pill"><i class="ri-gift-line me-1"></i>Combo</span>
-                        </div>
-                        <div class="product-img-wrap">
-                            <img src="https://images.unsplash.com/photo-1580052614034-c55d20bfee3b?w=600&h=400&fit=crop" alt="Kit Gaming RGB">
-                        </div>
-                        <div class="product-body">
-                            <span class="product-category">Accesorios</span>
-                            <h4 class="product-name">Kit Gaming RGB (Teclado + Mouse)</h4>
-                            <div class="specs-grid-new">
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-keyboard-line"></i> Teclado</span>
-                                    <span class="spec-val-new">Mecánico RGB</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-cursor-line"></i> Mouse</span>
-                                    <span class="spec-val-new">Gaming 6400 DPI</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-lightbulb-line"></i> Iluminación</span>
-                                    <span class="spec-val-new">RGB ajustable</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-shield-check-line"></i> Garantía</span>
-                                    <span class="spec-val-new">1 año</span>
-                                </div>
-                            </div>
-                            <div class="product-price-area">
-                                <span class="price-old">$65,000</span>
-                                <span class="price-current">$45,000</span>
-                                <span class="discount-chip">-31%</span>
-                            </div>
-                            <a href="#contact" class="btn-consultar">
-                                <i class="ri-message-3-line me-2"></i>Solicitar Presupuesto
-                            </a>
-                        </div>
+                <div class="custom-cta reveal">
+                    <span class="icon-box"><i class="ri-tools-line"></i></span>
+                    <div>
+                        <h3>¿No encontrás lo que buscás?</h3>
+                        <p>Conseguimos equipos, componentes y accesorios, y armamos PCs a medida según tu presupuesto.</p>
                     </div>
-                </div> -->
-
-                <!-- SSD Kingston 480GB -->
-                <!-- <div class="col-lg-4 col-md-6">
-                    <div class="product-card-new">
-                        <div class="product-badge-wrap">
-                            <span class="badge bg-success text-white fw-bold px-3 py-2 rounded-pill"><i class="ri-rocket-line me-1"></i>Alta Velocidad</span>
-                        </div>
-                        <div class="product-img-wrap">
-                            <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&h=400&fit=crop" alt="SSD Kingston 480GB">
-                        </div>
-                        <div class="product-body">
-                            <span class="product-category">Componentes</span>
-                            <h4 class="product-name">SSD Kingston 480GB</h4>
-                            <div class="specs-grid-new">
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-database-line"></i> Capacidad</span>
-                                    <span class="spec-val-new">480GB</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-speed-line"></i> Interfaz</span>
-                                    <span class="spec-val-new">SATA III 6Gb/s</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-dashboard-line"></i> Lectura</span>
-                                    <span class="spec-val-new">500 MB/s</span>
-                                </div>
-                                <div class="spec-row-new">
-                                    <span class="spec-key-new"><i class="ri-shield-check-line"></i> Garantía</span>
-                                    <span class="spec-val-new">3 años</span>
-                                </div>
-                            </div>
-                            <div class="product-price-area">
-                                <span class="price-old">$70,000</span>
-                                <span class="price-current">$55,000</span>
-                                <span class="discount-chip">-21%</span>
-                            </div>
-                            <a href="#contact" class="btn-consultar">
-                                <i class="ri-message-3-line me-2"></i>Solicitar Presupuesto
-                            </a>
-                        </div>
-                    </div>
+                    <a class="btn btn-white" href="#contacto" data-wa="¡Hola Only Comp! Quiero armar una PC a medida. Mi presupuesto es de: ">Armar mi PC <i class="ri-arrow-right-line"></i></a>
                 </div>
-            </div> -->
+            </div>
+        </section>
 
-            <!-- CTA AGREGAR EQUIPO -->
-            <div class="row mt-5">
-                <div class="col-12 text-center">
-                    <div style="background: rgba(255,255,255,0.04); border: 1px dashed rgba(96,165,250,0.35); border-radius: 1.5rem; padding: 2.5rem 2rem;">
-                        <i class="ri-add-circle-line text-primary mb-3" style="font-size: 2.5rem;"></i>
-                        <h4 class="text-white fw-bold mb-2">¿No encontrás lo que buscás?</h4>
-                        <p class="text-white-50 mb-4">Consultanos por cualquier equipo, componente o accesorio. También armamos PCs personalizadas a medida según tu presupuesto.</p>
-                        <a href="#contact" class="btn btn-primary btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg" style="background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%); border: none; box-shadow: 0 0 25px rgba(37,99,235,0.3);">
-                            <i class="ri-tools-line me-2"></i>Consultar Equipo Personalizado
-                        </a>
+        <!-- SERVICIOS -->
+        <section class="section section-alt" id="servicios">
+            <div class="container">
+                <div class="section-head center reveal">
+                    <span class="kicker">Servicio técnico</span>
+                    <h2>Todo lo que tu <span class="grad-text">PC necesita</span></h2>
+                    <p>Diagnóstico honesto, repuestos de calidad y garantía escrita en cada trabajo.</p>
+                </div>
+                <div class="service-grid">
+                    <div class="service reveal">
+                        <span class="icon-box"><i class="ri-computer-line"></i></span>
+                        <h3>Reparación de PCs</h3>
+                        <p>Diagnóstico y reparación completa de computadoras de escritorio y notebooks, con garantía escrita.</p>
+                    </div>
+                    <div class="service reveal">
+                        <span class="icon-box"><i class="ri-tv-2-line"></i></span>
+                        <h3>Reparación de monitores</h3>
+                        <p>Servicio especializado en monitores LCD, LED y gaming.</p>
+                    </div>
+                    <div class="service reveal">
+                        <span class="icon-box"><i class="ri-recycle-line"></i></span>
+                        <h3>Equipos remanufacturados</h3>
+                        <p>PCs y notebooks reacondicionadas con garantía, ideales para oficina, estudio y hogar a buen precio.</p>
+                    </div>
+                    <div class="service reveal">
+                        <span class="icon-box"><i class="ri-settings-3-line"></i></span>
+                        <h3>Armado de PCs</h3>
+                        <p>Computadoras nuevas armadas a pedido según tu uso: gaming, oficina o diseño.</p>
+                    </div>
+                    <div class="service reveal">
+                        <span class="icon-box"><i class="ri-brush-3-line"></i></span>
+                        <h3>Mantenimiento</h3>
+                        <p>Limpieza, cambio de pasta térmica, optimización y actualización de software para hogares y empresas.</p>
+                    </div>
+                    <div class="service reveal">
+                        <span class="icon-box"><i class="ri-arrow-up-circle-line"></i></span>
+                        <h3>Upgrades de hardware</h3>
+                        <p>Más RAM, discos SSD, placas de video y procesadores para darle nueva vida a tu equipo.</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- SERVICIOS -->
-    <section id="services" class="section-padding">
-        <div class="container">
-            <div class="text-center mb-5 reveal">
-                <span class="section-label">Lo que hacemos</span>
-                <h2 class="display-5 fw-bold text-white mt-2">Nuestros Servicios</h2>
-                <div class="section-divider"></div>
-                <p style="color:rgba(255,255,255,0.5);max-width:560px;margin:0 auto;">Soluciones integrales de informática con la mejor calidad y garantía del mercado.</p>
-            </div>
-            <div class="row g-4">
-                <div class="col-lg-4 col-md-6 reveal reveal-d1">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="ri-computer-line"></i></div>
-                        <h5>Reparación de PCs</h5>
-                        <p>Diagnóstico y reparación completa de computadoras de escritorio y laptops con garantía escrita.</p>
-                    </div>
+        <!-- CÓMO COMPRAR -->
+        <section class="section section-tint" id="como-comprar">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="kicker">Cómo comprar</span>
+                    <h2>Simple, en <span class="grad-text">tres pasos</span></h2>
                 </div>
-                <div class="col-lg-4 col-md-6 reveal reveal-d2">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="ri-tv-2-line"></i></div>
-                        <h5>Reparación de Monitores</h5>
-                        <p>Servicio especializado en reparación de monitores LCD, LED y gaming.</p>
+                <div class="steps">
+                    <div class="step reveal">
+                        <h3>Elegí tu equipo</h3>
+                        <p>Mirá el catálogo o contanos qué necesitás y te recomendamos la mejor opción para tu presupuesto.</p>
                     </div>
-                </div>
-                <div class="col-lg-4 col-md-6 reveal reveal-d3">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="ri-recycle-line"></i></div>
-                        <h5>Equipos Remanufacturados</h5>
-                        <p>PCs y laptops reacondicionados con garantía. Perfectos para oficina, estudio y uso doméstico a buen precio.</p>
+                    <div class="step reveal">
+                        <h3>Escribinos</h3>
+                        <p>Consultá por WhatsApp o por el formulario. Confirmamos stock, precio y forma de pago.</p>
                     </div>
-                </div>
-                <div class="col-lg-4 col-md-6 reveal reveal-d1">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="ri-settings-3-line"></i></div>
-                        <h5>Armado de PCs</h5>
-                        <p>Computadoras nuevas armadas bajo pedido según tus necesidades: gaming, oficina o diseño.</p>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 reveal reveal-d2">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="ri-tools-line"></i></div>
-                        <h5>Mantenimiento</h5>
-                        <p>Mantenimiento preventivo y correctivo para hogares y empresas. Limpieza, actualización de software y más.</p>
-                    </div>
-                </div>
-                <div class="col-lg-4 col-md-6 reveal reveal-d3">
-                    <div class="service-card">
-                        <div class="service-icon"><i class="ri-arrow-up-circle-line"></i></div>
-                        <h5>Upgrades de Hardware</h5>
-                        <p>Actualizaciones de RAM, discos SSD, tarjetas gráficas y procesadores para darle nueva vida a tu equipo.</p>
+                    <div class="step reveal">
+                        <h3>Recibilo</h3>
+                        <p>Pagando con transferencia el envío es gratis. Tu equipo llega probado y con 3 meses de garantía.</p>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- NOSOTROS -->
-    <section id="about" class="section-padding">
-        <div class="container">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-5 reveal">
-                    <div class="about-img-wrap">
-                        <img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?w=700&h=560&fit=crop&crop=center" alt="Taller Only Comp">
-                    </div>
+        <!-- NOSOTROS -->
+        <section class="section section-alt" id="nosotros">
+            <div class="container about">
+                <div class="about-media reveal">
+                    <img src="assets/images/logo-fondo.png" alt="Logo de Only Comp" width="1729" height="910" loading="lazy">
                 </div>
-                <div class="col-lg-7 reveal">
-                    <span class="section-label">Quiénes somos</span>
-                    <h2 class="display-5 fw-bold text-white mt-2 mb-2">Tu taller de confianza<br><span class="text-gradient">en Buenos Aires</span></h2>
-                    <div class="section-divider left"></div>
-                    <p style="color:rgba(255,255,255,0.52);line-height:1.82;margin-bottom:2rem;">
-                        En Only Comp somos especialistas en informática con más de 10 años de experiencia. Trabajamos con pasión para ofrecer soluciones tecnológicas reales a personas y empresas.
-                    </p>
-                    <div class="row g-3 mb-4">
-                        <div class="col-6"><div class="about-stat"><div class="num">+10</div><div class="lbl">Años de experiencia</div></div></div>
-                        <div class="col-6"><div class="about-stat"><div class="num">500+</div><div class="lbl">Equipos reparados</div></div></div>
-                        <div class="col-6"><div class="about-stat"><div class="num">3m</div><div class="lbl">Garantía en reparaciones</div></div></div>
-                        <div class="col-6"><div class="about-stat"><div class="num">100%</div><div class="lbl">Satisfacción del cliente</div></div></div>
+                <div class="about-text reveal">
+                    <span class="kicker">Quiénes somos</span>
+                    <div class="section-head" style="margin-bottom:1.5rem">
+                        <h2>Tu taller de confianza <span class="grad-text">en Buenos Aires</span></h2>
                     </div>
-                    <div class="feature-item">
-                        <div class="feature-icon"><i class="ri-tools-fill"></i></div>
-                        <div>
-                            <h6>Reparación Especializada</h6>
-                            <p>Diagnóstico y reparación de computadoras, laptops y monitores con garantía escrita incluida.</p>
-                        </div>
-                    </div>
-                    <div class="feature-item">
-                        <div class="feature-icon"><i class="ri-recycle-fill"></i></div>
-                        <div>
-                            <h6>Equipos Remanufacturados</h6>
-                            <p>PCs y laptops reacondicionados con garantía, ideales para oficina y uso doméstico.</p>
-                        </div>
-                    </div>
-                    <div class="feature-item">
-                        <div class="feature-icon"><i class="ri-settings-3-fill"></i></div>
-                        <div>
-                            <h6>Armado Personalizado</h6>
-                            <p>PCs nuevas armadas bajo pedido para gaming, trabajo profesional y todo tipo de uso.</p>
-                        </div>
+                    <p>En Only Comp somos especialistas en informática con más de 10 años de experiencia. Trabajamos para ofrecer soluciones tecnológicas reales a personas y empresas.</p>
+                    <p>Cada equipo que vendemos pasa por nuestro taller: lo revisamos, lo probamos y lo entregamos listo para usar.</p>
+                    <div class="stats">
+                        <div class="stat"><strong>+10</strong><span>años de experiencia</span></div>
+                        <div class="stat"><strong>500+</strong><span>equipos reparados</span></div>
+                        <div class="stat"><strong>3</strong><span>meses de garantía</span></div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CONTACTO -->
-    <section id="contact" class="section-padding">
-        <div class="container position-relative" style="z-index:1;">
-            <div class="text-center mb-5 reveal">
-                <span class="section-label">Hablemos</span>
-                <h2 class="display-5 fw-bold text-white mt-2">Contactanos</h2>
-                <div class="section-divider"></div>
-                <p style="color:rgba(255,255,255,0.5);max-width:520px;margin:0 auto;">¿Necesitás reparar tu PC, querés un equipo remanufacturado o armarte una máquina a medida? ¡Estamos para ayudarte!</p>
-            </div>
-            <div class="row g-4 align-items-start">
-                <div class="col-lg-7 reveal reveal-d1">
-                    <div class="contact-form-wrap">
-                        <h4 class="text-white fw-bold mb-1">Solicitá tu Presupuesto</h4>
-                        <p style="color:rgba(255,255,255,0.38);font-size:0.875rem;margin-bottom:2rem;">Completá el formulario y nos comunicamos a la brevedad.</p>
-                        <form id="contactForm" novalidate>
-                            <!-- Campo CSRF Token (oculto) -->
-                            <input type="hidden" name="form_token" id="form_token">
-                            <!-- Campo Honeypot anti-bot (oculto) -->
-                            <input type="text" name="website" id="website" style="display:none;" tabindex="-1" autocomplete="off">
-                            
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label for="nombre">Nombre Completo *</label>
-                                    <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Tu nombre" required minlength="2" maxlength="100">
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="email">Email *</label>
-                                    <input type="email" id="email" name="email" class="form-control" placeholder="tu@email.com" required maxlength="100">
-                                </div>
-                                <div class="col-12">
-                                    <label for="telefono">Teléfono / WhatsApp</label>
-                                    <input type="tel" id="telefono" name="telefono" class="form-control" placeholder="11 2345-6789" maxlength="30">
-                                </div>
-                                <div class="col-12">
-                                    <label for="mensaje">Descripción *</label>
-                                    <textarea id="mensaje" name="mensaje" rows="5" class="form-control" placeholder="Contanos qué necesitás: ¿reparación, presupuesto, equipo a medida? Cuantos más detalles, mejor." required minlength="10" maxlength="1000"></textarea>
-                                </div>
-                                <div class="col-12">
-                                    <button type="submit" class="btn-enviar" id="submitBtn">
-                                        <span class="btn-text"><i class="ri-send-plane-fill me-2"></i>Enviar Consulta</span>
-                                        <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
-                                    </button>
-                                </div>
-                                <div class="col-12 d-none" id="formMessage"></div>
+        <!-- CONTACTO -->
+        <section class="section section-tint" id="contacto">
+            <div class="container">
+                <div class="section-head center reveal">
+                    <span class="kicker">Contacto</span>
+                    <h2><span class="grad-text">Hablemos</span></h2>
+                    <p>¿Necesitás reparar tu PC, buscás un equipo o querés armar uno a medida? Escribinos.</p>
+                </div>
+                <div class="contact">
+                    <div class="card reveal">
+                        <h3>Pedí tu presupuesto</h3>
+                        <p>Completá el formulario y te respondemos a la brevedad.</p>
+                        <form class="form" id="contactForm" novalidate>
+                            <input type="hidden" name="form_token">
+                            <div class="hp" aria-hidden="true">
+                                <label for="website">No completar</label>
+                                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
                             </div>
+                            <div class="field">
+                                <label for="nombre">Nombre</label>
+                                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required minlength="2" maxlength="100">
+                            </div>
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email" required maxlength="100">
+                            </div>
+                            <div class="field field-full">
+                                <label for="telefono">Teléfono / WhatsApp <small>(opcional)</small></label>
+                                <input type="tel" id="telefono" name="telefono" placeholder="11 2345-6789" autocomplete="tel" maxlength="30">
+                            </div>
+                            <div class="field field-full">
+                                <label for="mensaje">¿Qué necesitás?</label>
+                                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Reparación, presupuesto, equipo a medida… Cuantos más detalles, mejor." required minlength="10" maxlength="1000"></textarea>
+                            </div>
+                            <div class="field-full">
+                                <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn"><i class="ri-send-plane-line"></i> Enviar consulta</button>
+                            </div>
+                            <div class="form-msg" id="formMsg" role="status" aria-live="polite" hidden></div>
                         </form>
                     </div>
-                </div>
-                <div class="col-lg-5 reveal reveal-d2">
-                    <div class="contact-info-card">
-                        <h5 class="text-white fw-bold mb-1">Información de Contacto</h5>
-                        <p style="color:rgba(255,255,255,0.35);font-size:0.8rem;margin-bottom:1rem;">Respondemos a la brevedad en horario de atención.</p>
-                        <div class="contact-info-item">
-                            <div class="contact-info-icon"><i class="ri-map-pin-line"></i></div>
-                            <div>
-                                <h6>Ubicación</h6>
-                                <p>Aldo Bonzi, La Matanza<br>Buenos Aires, Argentina</p>
-                            </div>
-                        </div>
-                        <div class="contact-info-item">
-                            <div class="contact-info-icon"><i class="ri-time-line"></i></div>
-                            <div>
-                                <h6>Horarios de Atención</h6>
-                                <p>Lunes a Viernes: 9:00 – 18:00 hs<br>Sábados: 9:00 – 14:00 hs</p>
-                            </div>
-                        </div>
 
-                        <div class="contact-trust">
-                            <i class="ri-shield-check-fill d-block mb-2" style="color:#10b981;font-size:1.5rem;"></i>
-                            <p style="color:rgba(255,255,255,0.4);font-size:0.78rem;margin:0;">Garantía 3 meses · Repuestos originales · Atención personalizada</p>
-                        </div>
-                    </div>
+                    <aside class="card contact-side reveal">
+                        <h3>Información</h3>
+                        <p>Respondemos en horario de atención.</p>
+                        <ul class="info-list">
+                            <li>
+                                <span class="icon-box"><i class="ri-map-pin-line"></i></span>
+                                <div><h4>Ubicación</h4><p>Aldo Bonzi, La Matanza<br>Buenos Aires, Argentina</p></div>
+                            </li>
+                            <li>
+                                <span class="icon-box"><i class="ri-time-line"></i></span>
+                                <div><h4>Horarios</h4><p>Lunes a viernes: 9:00 – 18:00 hs<br>Sábados: 9:00 – 14:00 hs</p></div>
+                            </li>
+                            <li>
+                                <span class="icon-box"><i class="ri-shield-check-line"></i></span>
+                                <div><h4>Garantía</h4><p>3 meses en equipos y reparaciones</p></div>
+                            </li>
+                        </ul>
+                        <a class="btn btn-wa btn-lg btn-block" href="#contacto" data-wa><i class="ri-whatsapp-line"></i> Escribinos por WhatsApp</a>
+                    </aside>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- FOOTER -->
-    <footer class="pt-5 pb-4">
+    <footer class="footer">
         <div class="container">
-            <div class="row gy-4 justify-content-between">
-                <div class="col-lg-4 col-md-6">
-                    <div class="d-flex align-items-center gap-2 mb-3">
-                        <img src="./assets/images/circular-logo.png" alt="Only Comp" style="width:36px;height:36px;border-radius:50%;object-fit:cover;">
-                        <h5 class="text-white fw-bold mb-0"><span class="text-gradient">Only</span> Comp</h5>
-                    </div>
-                    <p style="color:rgba(255,255,255,0.38);font-size:0.875rem;max-width:320px;line-height:1.75;">
-                        Tu taller informático de confianza en Buenos Aires. Especialistas en reparación, equipos remanufacturados y armado de PCs a medida.
-                    </p>
+            <div class="footer-top">
+                <div>
+                    <a class="brand" href="#inicio">
+                        <img src="assets/images/logo-only.png" alt="" width="38" height="38" loading="lazy">
+                        Only Comp
+                    </a>
+                    <p class="footer-about">Tu taller informático de confianza en Buenos Aires. Equipos remanufacturados, reparación y armado de PCs a medida.</p>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h6 class="text-white fw-bold mb-3">Servicios</h6>
-                    <ul class="list-unstyled d-flex flex-column gap-2">
-                        <li><a href="#services" class="footer-link"><i class="ri-arrow-right-s-line me-1 text-primary"></i>Reparación de PCs</a></li>
-                        <li><a href="#services" class="footer-link"><i class="ri-arrow-right-s-line me-1 text-primary"></i>Equipos Remanufacturados</a></li>
-                        <li><a href="#services" class="footer-link"><i class="ri-arrow-right-s-line me-1 text-primary"></i>Armado Gaming</a></li>
-                        <li><a href="#contact" class="footer-link"><i class="ri-arrow-right-s-line me-1 text-primary"></i>Soporte Técnico</a></li>
+                <div>
+                    <h4>Servicios</h4>
+                    <ul>
+                        <li><a href="#productos">Equipos remanufacturados</a></li>
+                        <li><a href="#servicios">Reparación de PCs</a></li>
+                        <li><a href="#servicios">Armado a medida</a></li>
+                        <li><a href="#servicios">Upgrades</a></li>
                     </ul>
                 </div>
-                <div class="col-lg-3 col-md-6">
-                    <h6 class="text-white fw-bold mb-3">Contacto</h6>
-                    <ul class="list-unstyled d-flex flex-column gap-3">
-                        <li class="d-flex gap-2 align-items-start" style="color:rgba(255,255,255,0.38);font-size:0.875rem;">
-                            <i class="ri-map-pin-line text-primary mt-1"></i>Aldo Bonzi, La Matanza<br>Buenos Aires
-                        </li>
-
-                        <li class="d-flex gap-2" style="color:rgba(255,255,255,0.38);font-size:0.875rem;">
-                            <i class="ri-time-line text-primary"></i>Lun–Vie 9:00–18:00 hs
-                        </li>
+                <div>
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>Aldo Bonzi, La Matanza</li>
+                        <li>Lun–Vie 9:00–18:00 · Sáb 9:00–14:00</li>
+                        <li><a href="#contacto" data-wa>WhatsApp</a></li>
                     </ul>
                 </div>
             </div>
-            <hr style="border-color:rgba(255,255,255,0.07);margin:2.5rem 0 1.5rem;">
-            <div class="row align-items-center">
-                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    <p style="color:rgba(255,255,255,0.22);font-size:0.8rem;margin:0;">© 2026 Only Comp. Todos los derechos reservados.</p>
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <div class="d-flex justify-content-center justify-content-md-end gap-3">
-                        <a href="#" class="social-icon" aria-label="Instagram"><i class="ri-instagram-line"></i></a>
-                        <a href="#" class="social-icon" aria-label="Facebook"><i class="ri-facebook-circle-line"></i></a>
-                        <a href="#" class="social-icon" id="waFooter" aria-label="WhatsApp"><i class="ri-whatsapp-line"></i></a>
-                    </div>
-                </div>
-            </div>
+            <div class="footer-bottom">© <span id="year">2026</span> Only Comp. Todos los derechos reservados.</div>
         </div>
     </footer>
 
-    <!-- WhatsApp Widget -->
-    <div class="wa-widget" id="waWidget">
-        <div class="wa-popup" id="waPopup" role="dialog" aria-label="Chat Only Comp">
-            <div class="wa-popup-header">
-                <div class="wa-popup-avatar"><i class="ri-whatsapp-fill"></i></div>
-                <div class="wa-popup-info">
-                    <span class="wa-popup-name">Only Comp</span>
-                    <span class="wa-popup-status">&#9679; En línea</span>
-                </div>
-                <button class="wa-popup-close" id="waPopupClose" aria-label="Cerrar">&times;</button>
-            </div>
-            <div class="wa-popup-body">
-                <div class="wa-popup-bubble">
-                    <p>¡Hola! 👋 ¿En qué podemos ayudarte hoy?</p>
-                    <span class="wa-bubble-time">Only Comp</span>
-                </div>
-            </div>
-            <div class="wa-popup-footer">
-                <a id="waStartChat" href="#" target="_blank" rel="noopener noreferrer" class="wa-popup-btn">
-                    <i class="ri-whatsapp-fill"></i> Iniciar Chat
-                </a>
-            </div>
-        </div>
-        <button class="whatsapp-float" id="waFloat" aria-label="Contactar por WhatsApp">
-            <i class="ri-whatsapp-fill"></i>
-        </button>
-    </div>
-
-    <!-- SCRIPTS -->
-    <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-
-    <script>
-    (function() {
-        'use strict';
-
-        // NAVBAR: fixed en el top, transparente sobre el hero, fondo solido en el resto.
-        // Detecta cuando el borde inferior del hero sale del viewport.
-        var navbar = document.getElementById('mainNavbar');
-        var heroSection = document.getElementById('hero');
-        function onScroll() {
-            if (!navbar || !heroSection) return;
-            var heroBottom = heroSection.getBoundingClientRect().bottom;
-            if (heroBottom <= 0) {
-                navbar.classList.add('navbar-solid');
-            } else {
-                navbar.classList.remove('navbar-solid');
-            }
-        }
-        window.addEventListener('scroll', onScroll, { passive: true });
-        onScroll();
-
-        // SMOOTH SCROLL al hacer clic en links del navbar
-        // Usa document.scrollingElement para compatibilidad cross-browser:
-        // overflow-x:hidden en body hace que en Firefox el scroll container
-        // sea body y no window, por lo que window.scrollTo() no funciona.
-        // document.scrollingElement siempre devuelve el elemento correcto.
-        document.addEventListener('click', function(e) {
-            var link = e.target.closest('a[href^="#"]');
-            if (!link) return;
-            var id = link.getAttribute('href').slice(1);
-            if (!id) return;
-            var target = document.getElementById(id);
-            if (!target) return;
-            e.preventDefault();
-            var navH = navbar ? navbar.offsetHeight : 80;
-            var targetTop = target.getBoundingClientRect().top + window.scrollY - navH;
-            var scroller = document.scrollingElement || document.documentElement;
-            scroller.scrollTo({ top: targetTop, behavior: 'smooth' });
-            // Actualizar activo de inmediato (sin esperar el evento scroll)
-            document.querySelectorAll('.nav-link').forEach(function(lnk) {
-                lnk.classList.toggle('active', lnk.getAttribute('href') === '#' + id);
-            });
-            // Cerrar menu movil si esta abierto
-            var collapse = document.getElementById('navbarNav');
-            if (collapse && collapse.classList.contains('show')) {
-                var bsCollapse = bootstrap.Collapse.getInstance(collapse);
-                if (bsCollapse) bsCollapse.hide();
-            }
-        });
-
-        // SCROLL SPY — resalta el item del navbar segun la seccion visible.
-        // getBoundingClientRect().top cambia en tiempo real con el scroll.
-        // Una seccion esta «activa» cuando su top <= (altura navbar + 20px buffer).
-        // Recorremos en orden → la ultima que cumple la condicion gana
-        // (siempre es la seccion mas abajo que ya entro en pantalla).
-        var spyIds = ['hero', 'productos', 'services', 'about', 'contact'];
-        function updateSpy() {
-            var navH = navbar ? navbar.offsetHeight : 80;
-            var trigger = navH + 20;
-            var active = spyIds[0];
-            spyIds.forEach(function(id) {
-                var el = document.getElementById(id);
-                if (!el) return;
-                if (el.getBoundingClientRect().top <= trigger) active = id;
-            });
-            document.querySelectorAll('.nav-link').forEach(function(link) {
-                link.classList.toggle('active', link.getAttribute('href') === '#' + active);
-            });
-        }
-        window.addEventListener('scroll', updateSpy, { passive: true });
-        updateSpy();
-        
-        // WhatsApp widget
-        function initWhatsApp() {
-            var waBtn = document.getElementById('waFloat');
-            var waPopup = document.getElementById('waPopup');
-            var waClose = document.getElementById('waPopupClose');
-            if (!waBtn) return;
-
-            // Mostrar el botón 1.2s después de cargar la página
-            setTimeout(function() { waBtn.classList.add('show'); }, 1200);
-
-            // Abrir/cerrar popup al hacer click en el botón
-            waBtn.addEventListener('click', function() {
-                if (waPopup) waPopup.classList.toggle('open');
-            });
-
-            // Cerrar popup con el botón X
-            if (waClose) {
-                waClose.addEventListener('click', function(e) {
-                    e.stopPropagation();
-                    if (waPopup) waPopup.classList.remove('open');
-                });
-            }
-
-            // Cerrar popup al hacer click fuera del widget
-            document.addEventListener('click', function(e) {
-                var widget = document.getElementById('waWidget');
-                if (waPopup && waPopup.classList.contains('open') && widget && !widget.contains(e.target)) {
-                    waPopup.classList.remove('open');
-                }
-            });
-        }
-
-        // Reveal on scroll
-        function initReveal() {
-            if (!('IntersectionObserver' in window)) {
-                document.querySelectorAll('.reveal').forEach(function(el) { el.classList.add('visible'); });
-                return;
-            }
-            var obs = new IntersectionObserver(function(entries) {
-                entries.forEach(function(e) {
-                    if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-                });
-            }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
-            document.querySelectorAll('.reveal').forEach(function(el) { obs.observe(el); });
-        }
-
-        // Contact form
-        function initForm() {
-            var form = document.getElementById('contactForm');
-            var msgDiv = document.getElementById('formMessage');
-            if (!form) return;
-            
-            // Obtener token CSRF desde el servidor
-            var tokenInput = document.getElementById('form_token');
-            if (tokenInput) {
-                fetch('token.php')
-                    .then(function(r) { return r.json(); })
-                    .then(function(data) { if (data.token) tokenInput.value = data.token; })
-                    .catch(function() {});
-            }
-            
-            // Registrar tiempo de inicio
-            sessionStorage.setItem('form_start_time', Date.now());
-            
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
-                
-                // Verificar tiempo mínimo (protección contra bots)
-                var startTime = sessionStorage.getItem('form_start_time');
-                if (startTime && (Date.now() - parseInt(startTime)) < 3000) {
-                    showMsg('Por favor, tómate unos segundos más para completar el formulario.', 'danger');
-                    return;
-                }
-                
-                var nombre = (document.getElementById('nombre').value || '').trim();
-                var email  = (document.getElementById('email').value  || '').trim();
-                var msg    = (document.getElementById('mensaje').value || '').trim();
-                
-                // Validaciones básicas
-                if (!nombre || nombre.length < 2) {
-                    showMsg('El nombre debe tener al menos 2 caracteres.', 'danger');
-                    return;
-                }
-                
-                if (!email || !isValidEmail(email)) {
-                    showMsg('Por favor ingresa un email válido.', 'danger');
-                    return;
-                }
-                
-                if (!msg || msg.length < 10) {
-                    showMsg('El mensaje debe tener al menos 10 caracteres.', 'danger');
-                    return;
-                }
-                
-                var btn = document.getElementById('submitBtn');
-                var btnText = btn.querySelector('.btn-text');
-                var btnSpinner = btn.querySelector('.spinner-border');
-                
-                // Estado de carga
-                btn.disabled = true;
-                if (btnText) btnText.classList.add('d-none');
-                if (btnSpinner) btnSpinner.classList.remove('d-none');
-                
-                // Enviar formulario via AJAX
-                var formData = new FormData(form);
-                
-                fetch('enviar.php', {
-                    method: 'POST',
-                    body: formData
-                })
-                .then(function(response) {
-                    return response.json();
-                })
-                .then(function(data) {
-                    if (data.success) {
-                        showMsg(data.message || '¡Gracias! Tu consulta fue recibida. Te contactamos a la brevedad.', 'success');
-                        form.reset();
-                        // Obtener nuevo token del servidor
-                        if (tokenInput) {
-                            fetch('token.php')
-                                .then(function(r) { return r.json(); })
-                                .then(function(data) { if (data.token) tokenInput.value = data.token; })
-                                .catch(function() {});
-                        }
-                        sessionStorage.setItem('form_start_time', Date.now());
-                    } else {
-                        showMsg(data.message || 'Hubo un error al enviar el mensaje. Intenta nuevamente.', 'danger');
-                    }
-                })
-                .catch(function(error) {
-                    console.error('Error:', error);
-                    showMsg('Error de conexión. Por favor, inténtalo más tarde o contáctanos por WhatsApp.', 'danger');
-                })
-                .finally(function() {
-                    btn.disabled = false;
-                    if (btnText) btnText.classList.remove('d-none');
-                    if (btnSpinner) btnSpinner.classList.add('d-none');
-                });
-            });
-            
-            function isValidEmail(email) {
-                var emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                return emailRegex.test(email);
-            }
-            
-            function showMsg(text, type) {
-                msgDiv.className = 'alert alert-' + type;
-                msgDiv.textContent = text;
-                msgDiv.classList.remove('d-none');
-                
-                // Auto-ocultar después de 8 segundos
-                setTimeout(function() {
-                    msgDiv.classList.add('d-none');
-                }, 8000);
-            }
-        }
-        
-        // Protección de contacto: datos NO están en el HTML, se decodifican desde JS
-        // Para cambiar el número de WhatsApp, reemplazá el valor de _wc con btoa('TU_NUMERO')
-        // Ejemplo: btoa('5491123456789') en la consola del navegador
-        function initContactProtection() {
-            try {
-                // Número de WhatsApp en base64 (no expuesto en HTML)
-                var _wc = 'KzU0OTExNjI2NjI3Njc=';
-                var waNum = atob(_wc).replace(/\+/g, '');
-                var waMsg = encodeURIComponent('¡Hola Only Comp! Los contacto desde su página web onlycomp.com.ar 👋');
-                var waUrl = 'https://wa.me/' + waNum + '?text=' + waMsg;
-                var waStartChat = document.getElementById('waStartChat');
-                var waFooter = document.getElementById('waFooter');
-                if (waStartChat) waStartChat.href = waUrl;
-                if (waFooter) waFooter.href = waUrl;
-            } catch(e) { /* silencioso */ }
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', function() { initReveal(); initForm(); initWhatsApp(); initContactProtection(); });
-        } else {
-            initReveal(); initForm(); initWhatsApp(); initContactProtection();
-        }
-    })();
-    </script>
+    <a class="wa-float" href="#contacto" data-wa aria-label="Escribinos por WhatsApp"><i class="ri-whatsapp-fill"></i><span>¿Consultas?</span></a>
 </body>
 </html>

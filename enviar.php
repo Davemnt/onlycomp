@@ -48,10 +48,12 @@ try {
         throw new Exception('Token de seguridad inválido');
     }
     
-    // Validar y sanitizar datos
+    // Validar y sanitizar datos (FormValidator ya devuelve los valores escapados con htmlspecialchars)
     $nombre = $validator->validateName($_POST['nombre'] ?? '');
     $email = $validator->validateEmail($_POST['email'] ?? '');
     $mensaje = $validator->validateMessage($_POST['mensaje'] ?? '');
+    // Teléfono opcional: sólo dígitos, espacios, +, - y paréntesis
+    $telefono = substr(preg_replace('/[^0-9+\-() ]/', '', $_POST['telefono'] ?? ''), 0, 30);
     
     // Verificar errores de validación
     if ($validator->hasErrors() || !$nombre || !$email || !$mensaje) {
@@ -104,15 +106,19 @@ try {
             <div class='content'>
                 <div class='info-card'>
                     <strong>👤 Nombre Completo:</strong>
-                    " . htmlspecialchars($nombre) . "
+                    " . $nombre . "
                 </div>
                 <div class='info-card'>
                     <strong>📧 Email de Contacto:</strong>
-                    " . htmlspecialchars($email) . "
+                    " . $email . "
+                </div>
+                <div class='info-card'>
+                    <strong>📱 Teléfono / WhatsApp:</strong>
+                    " . ($telefono !== '' ? htmlspecialchars($telefono) : 'No indicado') . "
                 </div>
                 <div class='info-card'>
                     <strong>💬 Mensaje:</strong><br><br>
-                    " . nl2br(htmlspecialchars($mensaje)) . "
+                    " . nl2br($mensaje) . "
                 </div>
                 <div class='info-card'>
                     <strong>📅 Información del Envío:</strong>
