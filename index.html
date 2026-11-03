@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Only Comp — Venta de Equipos Informáticos | Buenos Aires</title>
     <meta name="description" content="Only Comp: venta de PCs remanufacturadas con garantía, reparación y armado de computadoras a medida en Aldo Bonzi, Buenos Aires. Envío gratis pagando con transferencia.">
-    <meta name="theme-color" content="#070b14">
+    <meta name="theme-color" content="#ffffff">
     <link rel="canonical" href="https://onlycomp.com.ar/">
 
     <!-- Open Graph / Twitter -->
@@ -24,10 +24,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" href="assets/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css">
-    <link rel="stylesheet" href="assets/css/site.css?v=5">
+    <link rel="stylesheet" href="assets/css/site.css?v=17">
 
     <script type="application/ld+json">
     {
@@ -50,7 +49,7 @@
         ]
     }
     </script>
-    <script defer src="assets/js/site.js?v=5"></script>
+    <script defer src="assets/js/site.js?v=17"></script>
 </head>
 
 <body>
@@ -65,10 +64,10 @@
 
     <!-- HEADER -->
     <header class="header" id="header">
-        <div class="container">
-            <a class="brand" href="#inicio" aria-label="Only Comp — inicio">
-                <img src="assets/images/logo-only.png" alt="" width="46" height="46">
-                Only Comp
+        <div class="container header-row">
+            <a class="brand" href="#inicio" aria-label="Only Comp, inicio">
+                <img src="assets/images/logo-only.png" alt="" width="40" height="40">
+                <span>Only Comp</span>
             </a>
             <nav class="nav" id="nav" aria-label="Principal">
                 <ul>
@@ -87,286 +86,283 @@
     <main>
         <!-- HERO -->
         <section class="hero" id="inicio">
-            <div class="hero-media" aria-hidden="true">
-                <video id="heroVideo" data-src="assets/images/home-onlycomp.mp4" muted loop playsinline preload="none"></video>
-            </div>
-            <div class="container">
+            <div class="hero-stage">
+                <!-- Fondo del hero a todo el ancho: video del circuito. Sólo se carga en pantallas
+                     grandes (ver site.js); mientras tanto, y en celular, se ve el primer cuadro fijo. -->
+                <div class="hero-screen" aria-hidden="true">
+                    <img class="hero-poster" src="assets/images/home-video-poster.jpg" alt="" width="960" height="679">
+                    <video id="heroVideo" data-src="assets/images/home-onlycomp.mp4" muted loop playsinline preload="none"></video>
+                </div>
+
                 <div class="hero-content">
-                    <span class="eyebrow"><span class="dot"></span> Aldo Bonzi · Buenos Aires</span>
-                    <h1>Solo <span class="accent">los mejores</span> equipos para vos</h1>
+                    <p class="hero-place"><i class="ri-map-pin-2-line" aria-hidden="true"></i> Taller en Aldo Bonzi, Buenos Aires</p>
+                    <h1>Solo los mejores equipos para vos</h1>
                     <p class="hero-lead">PCs remanufacturadas con garantía, reparación de computadoras y armado a medida. Más de 10 años de experiencia en el mercado.</p>
                     <div class="hero-actions">
-                        <a class="btn btn-primary btn-lg" href="#productos">Ver equipos <i class="ri-arrow-right-line"></i></a>
-                        <a class="btn btn-ghost btn-lg" href="#contacto" data-wa="¡Hola Only Comp! Quisiera pedir un presupuesto."><i class="ri-whatsapp-line"></i> Pedir presupuesto</a>
+                        <a class="btn btn-primary btn-lg" href="#productos">Ver equipos</a>
+                        <a class="btn btn-outline btn-lg" href="#contacto" data-wa="¡Hola Only Comp! Quisiera pedir un presupuesto."><i class="ri-whatsapp-line"></i> Pedir presupuesto</a>
                     </div>
                 </div>
+
+                <!-- Imagen del hero: lleva al catálogo -->
+                <div class="hero-media">
+                    <a class="hero-visual" href="#productos" aria-label="Ver equipos disponibles">
+                        <img src="assets/images/home.png" alt="PCs Dell, Lenovo y HP con procesadores Intel Core i5 e i3" width="512" height="512">
+                    </a>
+                </div>
+
+                <button class="hero-video-toggle" id="heroVideoToggle" type="button" aria-label="Pausar el video de fondo" hidden><i class="ri-pause-line" aria-hidden="true"></i></button>
+            </div>
+
+            <!-- NÚMEROS -->
+            <div class="container">
+                <dl class="stats">
+                    <div class="stat"><dt>años de experiencia</dt><dd>+10</dd></div>
+                    <div class="stat"><dt>equipos reparados</dt><dd>500+</dd></div>
+                    <div class="stat"><dt>meses de garantía</dt><dd>3</dd></div>
+                </dl>
             </div>
         </section>
 
         <!-- PRODUCTOS -->
-        <section class="section" id="productos">
+        <section class="section section-white" id="productos">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="kicker">Catálogo</span>
-                    <h2>Equipos <span class="grad-text">disponibles</span></h2>
+                <div class="section-head split">
+                    <h2>Equipos disponibles</h2>
                     <p>PCs de oficina y hogar revisadas, probadas y con garantía. Consultá stock por WhatsApp y te respondemos en el día.</p>
                 </div>
 
                 <!--
                     Para agregar un producto: copiá un <article class="product"> completo y cambiá
-                    imagen, etiqueta, specs, precio y el texto de data-wa (mensaje precargado de WhatsApp).
-                    Etiquetas disponibles: tag-sale (rojo), tag-hot (amarillo), tag-new (verde), tag-best (azul).
+                    imagen, etiqueta, ficha, precio y el texto de data-wa (mensaje precargado de WhatsApp).
+                    Etiquetas: tag-sale (descuento, rojo) y tag (neutra) para "Oferta", "Más económica", etc.
                 -->
                 <div class="product-grid">
 
-                    <article class="product reveal">
+                    <article class="product" id="prod-1">
                         <div class="product-media">
-                            <span class="tag tag-sale">-16% OFF</span>
-                            <img src="assets/images/dellcompu.png" alt="PC de escritorio Dell OptiPlex" width="1024" height="1024">
+                            <span class="tag tag-sale">-16%</span>
+                            <img src="assets/images/dellcompu.png" alt="PC de escritorio Dell OptiPlex" width="1024" height="1024" loading="lazy">
                         </div>
                         <div class="product-body">
-                            <span class="product-brand">Dell · HP · Lenovo</span>
-                            <h3>PC i5 · 16 GB · 500 GB</h3>
-                            <ul class="specs">
-                                <li><i class="ri-cpu-line"></i> Intel Core i5 2da/3ra gen.</li>
-                                <li><i class="ri-ram-2-line"></i> 16 GB DDR3</li>
-                                <li><i class="ri-hard-drive-3-line"></i> 500 GB HDD</li>
-                                <li><i class="ri-shield-check-line"></i> 3 meses de garantía</li>
-                            </ul>
-                            <div class="price">
-                                <span class="price-now">$210.000</span>
-                                <span class="price-was">$250.000</span>
-                            </div>
+                            <p class="product-brand">Dell, HP o Lenovo</p>
+                            <h3>Core i5 con 16 GB</h3>
+                            <dl class="spec">
+                                <div><dt>Procesador</dt><dd>Intel Core i5 2.ª/3.ª gen.</dd></div>
+                                <div><dt>Memoria</dt><dd>16 GB DDR3</dd></div>
+                                <div><dt>Disco</dt><dd>500 GB HDD</dd></div>
+                                <div><dt>Garantía</dt><dd>3 meses</dd></div>
+                            </dl>
+                            <p class="price"><span class="price-now">$210.000</span> <s class="price-was"><span class="sr-only">Antes </span>$250.000</s></p>
                             <a class="btn btn-wa btn-block" href="#contacto" data-wa="¡Hola Only Comp! Me interesa la PC i5 2da/3ra gen · 16 GB · 500 GB HDD ($210.000). ¿Tienen stock?"><i class="ri-whatsapp-line"></i> Consultar</a>
                         </div>
                     </article>
 
-                    <article class="product reveal">
+                    <article class="product" id="prod-2">
                         <div class="product-media">
-                            <span class="tag tag-new">Disponible</span>
-                            <img src="assets/images/pclenovo.png" alt="PC de escritorio remanufacturada" width="1024" height="1024">
+                            <img src="assets/images/pclenovo.png" alt="PC de escritorio Lenovo ThinkCentre" width="1024" height="1024" loading="lazy">
                         </div>
                         <div class="product-body">
-                            <span class="product-brand">Dell · HP · Lenovo</span>
-                            <h3>PC i5 · 16 GB · SSD</h3>
-                            <ul class="specs">
-                                <li><i class="ri-cpu-line"></i> Intel Core i5 2da/3ra gen.</li>
-                                <li><i class="ri-ram-2-line"></i> 16 GB DDR3</li>
-                                <li><i class="ri-hard-drive-3-line"></i> 248 GB SSD</li>
-                                <li><i class="ri-shield-check-line"></i> 3 meses de garantía</li>
-                            </ul>
-                            <div class="price">
-                                <span class="price-now">$290.000</span>
-                            </div>
+                            <p class="product-brand">Dell, HP o Lenovo</p>
+                            <h3>Core i5 con 16 GB y SSD</h3>
+                            <dl class="spec">
+                                <div><dt>Procesador</dt><dd>Intel Core i5 2.ª/3.ª gen.</dd></div>
+                                <div><dt>Memoria</dt><dd>16 GB DDR3</dd></div>
+                                <div><dt>Disco</dt><dd>248 GB SSD</dd></div>
+                                <div><dt>Garantía</dt><dd>3 meses</dd></div>
+                            </dl>
+                            <p class="price"><span class="price-now">$290.000</span></p>
                             <a class="btn btn-wa btn-block" href="#contacto" data-wa="¡Hola Only Comp! Me interesa la PC i5 2da/3ra gen · 16 GB · SSD ($290.000). ¿Tienen stock?"><i class="ri-whatsapp-line"></i> Consultar</a>
                         </div>
                     </article>
 
-                    <article class="product reveal">
+                    <article class="product" id="prod-3">
                         <div class="product-media">
-                            <span class="tag tag-hot">Oferta</span>
-                            <img src="assets/images/pcdell.png" alt="PC de escritorio Dell OptiPlex sobre escritorio" width="1024" height="1024">
+                            <span class="tag">Oferta</span>
+                            <img src="assets/images/pcdell.png" alt="PC de escritorio Dell OptiPlex sobre un escritorio" width="1024" height="1024" loading="lazy">
                         </div>
                         <div class="product-body">
-                            <span class="product-brand">Dell · HP · Lenovo</span>
-                            <h3>PC i5 4ta gen · 16 GB</h3>
-                            <ul class="specs">
-                                <li><i class="ri-cpu-line"></i> Intel Core i5 4ta gen.</li>
-                                <li><i class="ri-ram-2-line"></i> 16 GB DDR3</li>
-                                <li><i class="ri-hard-drive-3-line"></i> 500 GB HDD</li>
-                                <li><i class="ri-shield-check-line"></i> 3 meses de garantía</li>
-                            </ul>
-                            <div class="price">
-                                <span class="price-now">$250.000</span>
-                            </div>
+                            <p class="product-brand">Dell, HP o Lenovo</p>
+                            <h3>Core i5 4.ª gen. con 16 GB</h3>
+                            <dl class="spec">
+                                <div><dt>Procesador</dt><dd>Intel Core i5 4.ª gen.</dd></div>
+                                <div><dt>Memoria</dt><dd>16 GB DDR3</dd></div>
+                                <div><dt>Disco</dt><dd>500 GB HDD</dd></div>
+                                <div><dt>Garantía</dt><dd>3 meses</dd></div>
+                            </dl>
+                            <p class="price"><span class="price-now">$250.000</span></p>
                             <a class="btn btn-wa btn-block" href="#contacto" data-wa="¡Hola Only Comp! Me interesa la PC i5 4ta gen · 16 GB · 500 GB HDD ($250.000). ¿Tienen stock?"><i class="ri-whatsapp-line"></i> Consultar</a>
                         </div>
                     </article>
 
-                    <article class="product reveal">
+                    <article class="product" id="prod-4">
                         <div class="product-media">
-                            <span class="tag tag-best">Más económica</span>
-                            <img src="assets/images/pclenovo.png" alt="PC de escritorio remanufacturada" width="1024" height="1024">
+                            <span class="tag">Más económica</span>
+                            <img src="assets/images/pclenovo.png" alt="PC de escritorio Lenovo ThinkCentre" width="1024" height="1024" loading="lazy">
                         </div>
                         <div class="product-body">
-                            <span class="product-brand">Dell · HP · Lenovo</span>
-                            <h3>PC i5 · 8 GB · 500 GB</h3>
-                            <ul class="specs">
-                                <li><i class="ri-cpu-line"></i> Intel Core i5 2da/3ra gen.</li>
-                                <li><i class="ri-ram-2-line"></i> 8 GB DDR3</li>
-                                <li><i class="ri-hard-drive-3-line"></i> 500 GB HDD</li>
-                                <li><i class="ri-shield-check-line"></i> 3 meses de garantía</li>
-                            </ul>
-                            <div class="price">
-                                <span class="price-now">$180.000</span>
-                            </div>
+                            <p class="product-brand">Dell, HP o Lenovo</p>
+                            <h3>Core i5 con 8 GB</h3>
+                            <dl class="spec">
+                                <div><dt>Procesador</dt><dd>Intel Core i5 2.ª/3.ª gen.</dd></div>
+                                <div><dt>Memoria</dt><dd>8 GB DDR3</dd></div>
+                                <div><dt>Disco</dt><dd>500 GB HDD</dd></div>
+                                <div><dt>Garantía</dt><dd>3 meses</dd></div>
+                            </dl>
+                            <p class="price"><span class="price-now">$180.000</span></p>
                             <a class="btn btn-wa btn-block" href="#contacto" data-wa="¡Hola Only Comp! Me interesa la PC i5 2da/3ra gen · 8 GB · 500 GB HDD ($180.000). ¿Tienen stock?"><i class="ri-whatsapp-line"></i> Consultar</a>
                         </div>
                     </article>
 
                 </div>
 
-                <div class="custom-cta reveal">
-                    <span class="icon-box"><i class="ri-tools-line"></i></span>
+                <div class="custom-cta">
                     <div>
                         <h3>¿No encontrás lo que buscás?</h3>
                         <p>Conseguimos equipos, componentes y accesorios, y armamos PCs a medida según tu presupuesto.</p>
                     </div>
-                    <a class="btn btn-white" href="#contacto" data-wa="¡Hola Only Comp! Quiero armar una PC a medida. Mi presupuesto es de: ">Armar mi PC <i class="ri-arrow-right-line"></i></a>
+                    <a class="btn btn-light btn-lg" href="#contacto" data-wa="¡Hola Only Comp! Quiero armar una PC a medida. Mi presupuesto es de: ">Armar mi PC</a>
                 </div>
             </div>
         </section>
 
         <!-- SERVICIOS -->
-        <section class="section section-alt" id="servicios">
-            <div class="container">
-                <div class="section-head center reveal">
-                    <span class="kicker">Servicio técnico</span>
-                    <h2>Todo lo que tu <span class="grad-text">PC necesita</span></h2>
+        <section class="section" id="servicios">
+            <div class="container services">
+                <div class="section-head services-head">
+                    <h2>Servicio técnico</h2>
                     <p>Diagnóstico honesto, repuestos de calidad y garantía escrita en cada trabajo.</p>
+                    <a class="btn btn-outline" href="#contacto" data-wa="¡Hola Only Comp! Necesito un servicio técnico para mi equipo.">Consultar un arreglo</a>
                 </div>
-                <div class="service-grid">
-                    <div class="service reveal">
-                        <span class="icon-box"><i class="ri-computer-line"></i></span>
+                <ul class="service-list">
+                    <li>
+                        <i class="ri-computer-line" aria-hidden="true"></i>
                         <h3>Reparación de PCs</h3>
                         <p>Diagnóstico y reparación completa de computadoras de escritorio y notebooks, con garantía escrita.</p>
-                    </div>
-                    <div class="service reveal">
-                        <span class="icon-box"><i class="ri-tv-2-line"></i></span>
+                    </li>
+                    <li>
+                        <i class="ri-tv-2-line" aria-hidden="true"></i>
                         <h3>Reparación de monitores</h3>
                         <p>Servicio especializado en monitores LCD, LED y gaming.</p>
-                    </div>
-                    <div class="service reveal">
-                        <span class="icon-box"><i class="ri-recycle-line"></i></span>
+                    </li>
+                    <li>
+                        <i class="ri-recycle-line" aria-hidden="true"></i>
                         <h3>Equipos remanufacturados</h3>
                         <p>PCs y notebooks reacondicionadas con garantía, ideales para oficina, estudio y hogar a buen precio.</p>
-                    </div>
-                    <div class="service reveal">
-                        <span class="icon-box"><i class="ri-settings-3-line"></i></span>
+                    </li>
+                    <li>
+                        <i class="ri-settings-3-line" aria-hidden="true"></i>
                         <h3>Armado de PCs</h3>
                         <p>Computadoras nuevas armadas a pedido según tu uso: gaming, oficina o diseño.</p>
-                    </div>
-                    <div class="service reveal">
-                        <span class="icon-box"><i class="ri-brush-3-line"></i></span>
+                    </li>
+                    <li>
+                        <i class="ri-brush-3-line" aria-hidden="true"></i>
                         <h3>Mantenimiento</h3>
                         <p>Limpieza, cambio de pasta térmica, optimización y actualización de software para hogares y empresas.</p>
-                    </div>
-                    <div class="service reveal">
-                        <span class="icon-box"><i class="ri-arrow-up-circle-line"></i></span>
+                    </li>
+                    <li>
+                        <i class="ri-arrow-up-circle-line" aria-hidden="true"></i>
                         <h3>Upgrades de hardware</h3>
                         <p>Más RAM, discos SSD, placas de video y procesadores para darle nueva vida a tu equipo.</p>
-                    </div>
-                </div>
+                    </li>
+                </ul>
             </div>
         </section>
 
         <!-- CÓMO COMPRAR -->
-        <section class="section section-tint" id="como-comprar">
+        <section class="section section-white" id="como-comprar">
             <div class="container">
-                <div class="section-head reveal">
-                    <span class="kicker">Cómo comprar</span>
-                    <h2>Simple, en <span class="grad-text">tres pasos</span></h2>
+                <div class="section-head">
+                    <h2>Cómo comprar</h2>
                 </div>
-                <div class="steps">
-                    <div class="step reveal">
+                <ol class="steps">
+                    <li>
                         <h3>Elegí tu equipo</h3>
                         <p>Mirá el catálogo o contanos qué necesitás y te recomendamos la mejor opción para tu presupuesto.</p>
-                    </div>
-                    <div class="step reveal">
+                    </li>
+                    <li>
                         <h3>Escribinos</h3>
                         <p>Consultá por WhatsApp o por el formulario. Confirmamos stock, precio y forma de pago.</p>
-                    </div>
-                    <div class="step reveal">
+                    </li>
+                    <li>
                         <h3>Recibilo</h3>
                         <p>Pagando con transferencia el envío es gratis. Tu equipo llega probado y con 3 meses de garantía.</p>
-                    </div>
-                </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
         <!-- NOSOTROS -->
-        <section class="section section-alt" id="nosotros">
+        <section class="section" id="nosotros">
             <div class="container about">
-                <div class="about-media reveal">
+                <div class="about-media">
                     <img src="assets/images/logo-fondo.png" alt="Logo de Only Comp" width="1729" height="910" loading="lazy">
                 </div>
-                <div class="about-text reveal">
-                    <span class="kicker">Quiénes somos</span>
-                    <div class="section-head" style="margin-bottom:1.5rem">
-                        <h2>Tu taller de confianza <span class="grad-text">en Buenos Aires</span></h2>
-                    </div>
+                <div class="about-text">
+                    <h2>Tu taller de confianza en Buenos Aires</h2>
                     <p>En Only Comp somos especialistas en informática con más de 10 años de experiencia. Trabajamos para ofrecer soluciones tecnológicas reales a personas y empresas.</p>
-                    <p>Cada equipo que vendemos pasa por nuestro taller: lo revisamos, lo probamos y lo entregamos listo para usar.</p>
-                    <div class="stats">
-                        <div class="stat"><strong>+10</strong><span>años de experiencia</span></div>
-                        <div class="stat"><strong>500+</strong><span>equipos reparados</span></div>
-                        <div class="stat"><strong>3</strong><span>meses de garantía</span></div>
-                    </div>
+                    <ul class="about-list">
+                        <li><i class="ri-check-line" aria-hidden="true"></i><span><strong>Taller propio</strong> en Aldo Bonzi: revisamos y probamos cada equipo antes de venderlo.</span></li>
+                        <li><i class="ri-check-line" aria-hidden="true"></i><span><strong>Garantía de 3 meses</strong> en todos los equipos remanufacturados.</span></li>
+                        <li><i class="ri-check-line" aria-hidden="true"></i><span><strong>Atención directa</strong> por WhatsApp: te respondemos en el día.</span></li>
+                    </ul>
                 </div>
             </div>
         </section>
 
         <!-- CONTACTO -->
-        <section class="section section-tint" id="contacto">
-            <div class="container">
-                <div class="section-head center reveal">
-                    <span class="kicker">Contacto</span>
-                    <h2><span class="grad-text">Hablemos</span></h2>
-                    <p>¿Necesitás reparar tu PC, buscás un equipo o querés armar uno a medida? Escribinos.</p>
+        <section class="section section-white" id="contacto">
+            <div class="container contact">
+                <div class="contact-form">
+                    <h2>Pedí tu presupuesto</h2>
+                    <p class="contact-lead">¿Necesitás reparar tu PC, buscás un equipo o querés armar uno a medida? Completá el formulario y te respondemos a la brevedad.</p>
+                    <form class="form" id="contactForm" novalidate>
+                        <input type="hidden" name="form_token">
+                        <div class="hp" aria-hidden="true">
+                            <label for="website">No completar</label>
+                            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+                        </div>
+                        <div class="field">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required minlength="2" maxlength="100">
+                        </div>
+                        <div class="field">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email" required maxlength="100">
+                        </div>
+                        <div class="field field-full">
+                            <label for="telefono">Teléfono o WhatsApp <small>(opcional)</small></label>
+                            <input type="tel" id="telefono" name="telefono" placeholder="11 2345-6789" autocomplete="tel" maxlength="30">
+                        </div>
+                        <div class="field field-full">
+                            <label for="mensaje">¿Qué necesitás?</label>
+                            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Reparación, presupuesto, equipo a medida… Cuantos más detalles, mejor." required minlength="10" maxlength="1000"></textarea>
+                        </div>
+                        <div class="field-full">
+                            <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">Enviar consulta</button>
+                        </div>
+                        <div class="form-msg" id="formMsg" role="status" aria-live="polite" hidden></div>
+                    </form>
                 </div>
-                <div class="contact">
-                    <div class="card reveal">
-                        <h3>Pedí tu presupuesto</h3>
-                        <p>Completá el formulario y te respondemos a la brevedad.</p>
-                        <form class="form" id="contactForm" novalidate>
-                            <input type="hidden" name="form_token">
-                            <div class="hp" aria-hidden="true">
-                                <label for="website">No completar</label>
-                                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
-                            </div>
-                            <div class="field">
-                                <label for="nombre">Nombre</label>
-                                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" autocomplete="name" required minlength="2" maxlength="100">
-                            </div>
-                            <div class="field">
-                                <label for="email">Email</label>
-                                <input type="email" id="email" name="email" placeholder="tu@email.com" autocomplete="email" required maxlength="100">
-                            </div>
-                            <div class="field field-full">
-                                <label for="telefono">Teléfono / WhatsApp <small>(opcional)</small></label>
-                                <input type="tel" id="telefono" name="telefono" placeholder="11 2345-6789" autocomplete="tel" maxlength="30">
-                            </div>
-                            <div class="field field-full">
-                                <label for="mensaje">¿Qué necesitás?</label>
-                                <textarea id="mensaje" name="mensaje" rows="5" placeholder="Reparación, presupuesto, equipo a medida… Cuantos más detalles, mejor." required minlength="10" maxlength="1000"></textarea>
-                            </div>
-                            <div class="field-full">
-                                <button type="submit" class="btn btn-primary btn-lg btn-block" id="submitBtn"><i class="ri-send-plane-line"></i> Enviar consulta</button>
-                            </div>
-                            <div class="form-msg" id="formMsg" role="status" aria-live="polite" hidden></div>
-                        </form>
-                    </div>
 
-                    <aside class="card contact-side reveal">
-                        <h3>Información</h3>
-                        <p>Respondemos en horario de atención.</p>
-                        <ul class="info-list">
-                            <li>
-                                <span class="icon-box"><i class="ri-map-pin-line"></i></span>
-                                <div><h4>Ubicación</h4><p>Aldo Bonzi, La Matanza<br>Buenos Aires, Argentina</p></div>
-                            </li>
-                            <li>
-                                <span class="icon-box"><i class="ri-time-line"></i></span>
-                                <div><h4>Horarios</h4><p>Lunes a viernes: 9:00 – 18:00 hs<br>Sábados: 9:00 – 14:00 hs</p></div>
-                            </li>
-                            <li>
-                                <span class="icon-box"><i class="ri-shield-check-line"></i></span>
-                                <div><h4>Garantía</h4><p>3 meses en equipos y reparaciones</p></div>
-                            </li>
-                        </ul>
-                        <a class="btn btn-wa btn-lg btn-block" href="#contacto" data-wa><i class="ri-whatsapp-line"></i> Escribinos por WhatsApp</a>
-                    </aside>
-                </div>
+                <aside class="contact-side" aria-labelledby="infoTitle">
+                    <h3 id="infoTitle">Dónde y cuándo</h3>
+                    <dl class="info-list">
+                        <div>
+                            <dt><i class="ri-map-pin-line" aria-hidden="true"></i> Ubicación</dt>
+                            <dd>Aldo Bonzi, La Matanza<br>Buenos Aires, Argentina</dd>
+                        </div>
+                        <div>
+                            <dt><i class="ri-time-line" aria-hidden="true"></i> Horarios</dt>
+                            <dd>Lunes a viernes, de 9 a 18 h<br>Sábados, de 9 a 14 h</dd>
+                        </div>
+                        <div>
+                            <dt><i class="ri-shield-check-line" aria-hidden="true"></i> Garantía</dt>
+                            <dd>3 meses en equipos y reparaciones</dd>
+                        </div>
+                    </dl>
+                    <a class="btn btn-wa btn-lg btn-block" href="#contacto" data-wa><i class="ri-whatsapp-line"></i> Escribinos por WhatsApp</a>
+                </aside>
             </div>
         </section>
     </main>
@@ -377,8 +373,8 @@
             <div class="footer-top">
                 <div>
                     <a class="brand" href="#inicio">
-                        <img src="assets/images/logo-only.png" alt="" width="38" height="38" loading="lazy">
-                        Only Comp
+                        <img src="assets/images/logo-only.png" alt="" width="36" height="36" loading="lazy">
+                        <span>Only Comp</span>
                     </a>
                     <p class="footer-about">Tu taller informático de confianza en Buenos Aires. Equipos remanufacturados, reparación y armado de PCs a medida.</p>
                 </div>
@@ -395,12 +391,13 @@
                     <h4>Contacto</h4>
                     <ul>
                         <li>Aldo Bonzi, La Matanza</li>
-                        <li>Lun–Vie 9:00–18:00 · Sáb 9:00–14:00</li>
+                        <li>Lunes a viernes, de 9 a 18 h</li>
+                        <li>Sábados, de 9 a 14 h</li>
                         <li><a href="#contacto" data-wa>WhatsApp</a></li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-bottom">© <span id="year">2026</span> Only Comp. Todos los derechos reservados.</div>
+            <p class="footer-bottom">© <span id="year">2026</span> Only Comp. Todos los derechos reservados.</p>
         </div>
     </footer>
 

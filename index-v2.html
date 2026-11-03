@@ -28,7 +28,7 @@
     <link rel="preload" href="assets/fonts/ClashDisplay-Variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css">
-    <link rel="stylesheet" href="assets/css/site.css?v=5">
+    <link rel="stylesheet" href="assets/css/site.css?v=10">
 
     <script type="application/ld+json">
     {
@@ -51,7 +51,7 @@
         ]
     }
     </script>
-    <script defer src="assets/js/site.js?v=5"></script>
+    <script defer src="assets/js/site.js?v=10"></script>
 </head>
 
 <body class="page-light">
@@ -106,6 +106,15 @@
             </div>
         </section>
 
+        <!-- NÚMEROS -->
+        <section class="stats-band" aria-label="Only Comp en números">
+            <div class="container stats">
+                <div class="stat"><strong>+10</strong><span>años de experiencia</span></div>
+                <div class="stat"><strong>500+</strong><span>equipos reparados</span></div>
+                <div class="stat"><strong>3</strong><span>meses de garantía</span></div>
+            </div>
+        </section>
+
         <!-- PRODUCTOS -->
         <section class="section" id="productos">
             <div class="container">
@@ -122,7 +131,7 @@
                 -->
                 <div class="product-grid">
 
-                    <article class="product reveal">
+                    <article class="product reveal" id="prod-1">
                         <div class="product-media">
                             <span class="tag tag-sale">-16% OFF</span>
                             <img src="assets/images/dellcompu.png" alt="PC de escritorio Dell OptiPlex" width="1024" height="1024">
@@ -144,7 +153,7 @@
                         </div>
                     </article>
 
-                    <article class="product reveal">
+                    <article class="product reveal" id="prod-2">
                         <div class="product-media">
                             <span class="tag tag-new">Disponible</span>
                             <img src="assets/images/pclenovo.png" alt="PC de escritorio remanufacturada" width="1024" height="1024">
@@ -165,7 +174,7 @@
                         </div>
                     </article>
 
-                    <article class="product reveal">
+                    <article class="product reveal" id="prod-3">
                         <div class="product-media">
                             <span class="tag tag-hot">Oferta</span>
                             <img src="assets/images/pcdell.png" alt="PC de escritorio Dell OptiPlex sobre escritorio" width="1024" height="1024">
@@ -186,7 +195,7 @@
                         </div>
                     </article>
 
-                    <article class="product reveal">
+                    <article class="product reveal" id="prod-4">
                         <div class="product-media">
                             <span class="tag tag-best">Más económica</span>
                             <img src="assets/images/pclenovo.png" alt="PC de escritorio remanufacturada" width="1024" height="1024">
@@ -299,12 +308,12 @@
                         <h2>Tu taller de confianza <span class="grad-text">en Buenos Aires</span></h2>
                     </div>
                     <p>En Only Comp somos especialistas en informática con más de 10 años de experiencia. Trabajamos para ofrecer soluciones tecnológicas reales a personas y empresas.</p>
-                    <p>Cada equipo que vendemos pasa por nuestro taller: lo revisamos, lo probamos y lo entregamos listo para usar.</p>
-                    <div class="stats">
-                        <div class="stat"><strong>+10</strong><span>años de experiencia</span></div>
-                        <div class="stat"><strong>500+</strong><span>equipos reparados</span></div>
-                        <div class="stat"><strong>3</strong><span>meses de garantía</span></div>
-                    </div>
+                    <ul class="about-list">
+                        <li><i class="ri-checkbox-circle-fill"></i><span><strong>Taller propio</strong> en Aldo Bonzi: revisamos y probamos cada equipo antes de venderlo.</span></li>
+                        <li><i class="ri-checkbox-circle-fill"></i><span><strong>Garantía de 3 meses</strong> en todos los equipos remanufacturados.</span></li>
+                        <li><i class="ri-checkbox-circle-fill"></i><span><strong>Atención directa</strong> por WhatsApp: te respondemos en el día.</span></li>
+                        <li><i class="ri-checkbox-circle-fill"></i><span><strong>Asesoramiento sin costo</strong> para elegir el equipo según tu uso y presupuesto.</span></li>
+                    </ul>
                 </div>
             </div>
         </section>
