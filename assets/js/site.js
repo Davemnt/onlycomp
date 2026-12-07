@@ -69,16 +69,17 @@
 
         if (!('IntersectionObserver' in window) || !nav) return;
         var links = nav.querySelectorAll('a[href^="#"]');
+        var target = function (a) { return a.getAttribute('href'); };
         var spy = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
                 if (!entry.isIntersecting) return;
                 links.forEach(function (a) {
-                    a.classList.toggle('is-active', a.getAttribute('href') === '#' + entry.target.id);
+                    a.classList.toggle('is-active', target(a) === '#' + entry.target.id);
                 });
             });
         }, { rootMargin: '-45% 0px -50% 0px' });
         links.forEach(function (a) {
-            var section = document.querySelector(a.getAttribute('href'));
+            var section = document.querySelector(target(a));
             if (section) spy.observe(section);
         });
         // El hero no tiene link: al volver arriba no queda ningún item marcado
@@ -131,14 +132,97 @@
     // Sin hover, la foto de la tarjeta se acerca mientras se la toca. Se usa una clase porque
     // :active no se aplica de forma confiable al tocar elementos que no son links ni botones.
     // Si el toque se convierte en scroll, el navegador emite pointercancel y se desmarca.
-    function initTouchCards() {
-        if (!window.matchMedia('(hover: none)').matches) return;
-        document.querySelectorAll('.product').forEach(function (card) {
-            card.addEventListener('pointerdown', function () { card.classList.add('is-pressed'); });
-            ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (type) {
-                card.addEventListener(type, function () { card.classList.remove('is-pressed'); });
-            });
+    var touchOnly = window.matchMedia('(hover: none)').matches;
+
+    function bindPress(card) {
+        card.addEventListener('pointerdown', function () { card.classList.add('is-pressed'); });
+        ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (type) {
+            card.addEventListener(type, function () { card.classList.remove('is-pressed'); });
         });
+    }
+
+    function initTouchCards() {
+        if (!touchOnly) return;
+        document.querySelectorAll('.product').forEach(bindPress);
+    }
+
+    // ---------- Equipos de la tienda en el inicio ----------
+    // Pide a la tienda hasta 4 productos publicados (primero los destacados) y reemplaza las
+    // tarjetas fijas del HTML. Si la tienda no responde o no tiene productos, quedan las fijas.
+    // Todo se arma con textContent: un título cargado en el panel nunca se interpreta como HTML.
+    function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text != null) node.textContent = text;
+        return node;
+    }
+
+    function storeCard(p) {
+        var card = el('article', 'product store-card' + (p.out ? ' is-out' : ''));
+
+        var media = el('div', 'product-media');
+        if (p.out) media.appendChild(el('span', 'tag', 'Sin stock'));
+        else if (p.discount) media.appendChild(el('span', 'tag tag-sale', '-' + p.discount + '%'));
+        if (p.image) {
+            var img = el('img');
+            img.src = p.image; img.alt = ''; img.width = 600; img.height = 600; img.loading = 'lazy';
+            media.appendChild(img);
+        } else {
+            media.appendChild(el('span', 'noimg', 'Sin foto'));
+        }
+
+        var body = el('div', 'product-body');
+        body.appendChild(el('p', 'product-brand', p.condition + (p.category ? ', ' + p.category.toLowerCase() : '')));
+        var h3 = el('h3');
+        var link = el('a', 'card-link', p.title);
+        link.href = p.url;
+        h3.appendChild(link);
+        body.appendChild(h3);
+
+        if (p.specs && p.specs.length) {
+            var dl = el('dl', 'spec');
+            p.specs.forEach(function (row) {
+                var div = el('div');
+                div.appendChild(el('dt', null, row[0]));
+                div.appendChild(el('dd', null, row[1]));
+                dl.appendChild(div);
+            });
+            body.appendChild(dl);
+        }
+
+        var price = el('p', 'price');
+        price.appendChild(el('span', 'price-now', p.price));
+        if (p.old_price) {
+            price.appendChild(document.createTextNode(' '));
+            var was = el('s', 'price-was');
+            was.appendChild(el('span', 'sr-only', 'Antes '));
+            was.appendChild(document.createTextNode(p.old_price));
+            price.appendChild(was);
+        }
+        body.appendChild(price);
+        body.appendChild(el('p', 'stock-note' + (p.out ? ' is-out' : ''), p.stock));
+        var cta = el('span', 'btn btn-primary btn-block card-cta', p.out ? 'Ver producto' : 'Ver y comprar');
+        cta.setAttribute('aria-hidden', 'true');
+        body.appendChild(cta);
+
+        card.appendChild(media);
+        card.appendChild(body);
+        if (touchOnly) bindPress(card);
+        return card;
+    }
+
+    function initHomeProducts() {
+        var grid = document.getElementById('homeProducts');
+        if (!grid || !window.fetch) return;
+        fetch('/tienda/destacados.php', { credentials: 'same-origin' })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (d) {
+                if (!d || !d.products || !d.products.length) return;
+                var frag = document.createDocumentFragment();
+                d.products.forEach(function (p) { frag.appendChild(storeCard(p)); });
+                grid.replaceChildren(frag);
+            })
+            .catch(function () {});
     }
 
     // ---------- Formulario de contacto ----------
@@ -247,13 +331,103 @@
         });
     }
 
+    // ---------- Botón de arrepentimiento: se abre en una ventana ----------
+    // Sin JavaScript (o sin <dialog>), el link lleva a la página /tienda/arrepentimiento.php.
+    function initWithdrawModal() {
+        var URL_ = '/tienda/arrepentimiento.php';
+        if (!window.fetch || typeof HTMLDialogElement !== 'function' || location.pathname === URL_) return;
+        var dialog = null, body = null;
+
+        function build() {
+            dialog = document.createElement('dialog');
+            dialog.className = 'arr-modal';
+            dialog.setAttribute('aria-labelledby', 'arrTitle');
+            dialog.innerHTML = '<div class="arr-head"><h2 id="arrTitle">Botón de arrepentimiento</h2>'
+                + '<button type="button" class="arr-close" aria-label="Cerrar"><i class="ri-close-line" aria-hidden="true"></i></button></div>'
+                + '<div class="arr-body"></div>';
+            body = dialog.querySelector('.arr-body');
+            dialog.querySelector('.arr-close').addEventListener('click', function () { dialog.close(); });
+            // Clic en el fondo oscuro: cerrar
+            dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+            document.body.appendChild(dialog);
+        }
+
+        function loadForm() {
+            body.innerHTML = '<p class="arr-loading">Cargando…</p>';
+            return fetch(URL_ + '?modal=1', { credentials: 'same-origin' })
+                .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+                .then(function (html) {
+                    body.innerHTML = html;
+                    var form = body.querySelector('form');
+                    form.addEventListener('submit', submit);
+                    var first = form.querySelector('input:not([tabindex="-1"]), select');
+                    if (first) first.focus();
+                });
+        }
+
+        function showErrors(form, list) {
+            var box = form.querySelector('[data-arr-errors]');
+            var ul = box.querySelector('ul');
+            ul.textContent = '';
+            list.forEach(function (msg) { var li = document.createElement('li'); li.textContent = msg; ul.appendChild(li); });
+            box.hidden = false;
+            box.scrollIntoView({ block: 'nearest' });
+        }
+
+        function submit(e) {
+            e.preventDefault();
+            var form = e.currentTarget;
+            var btn = form.querySelector('button[type="submit"]');
+            var label = btn.textContent;
+            btn.disabled = true;
+            btn.textContent = 'Enviando…';
+            fetch(URL_, { method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: { 'X-Requested-With': 'fetch' } })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (!res.ok) { showErrors(form, res.errors || []); return; }
+                    done(res);
+                })
+                .catch(function () { showErrors(form, ['No pudimos enviar la solicitud. Probá de nuevo o escribinos por WhatsApp.']); })
+                .then(function () { btn.disabled = false; btn.textContent = label; });
+        }
+
+        function done(res) {
+            body.innerHTML = '<div class="arr-done"><span class="arr-ok" aria-hidden="true"><i class="ri-check-line"></i></span>'
+                + '<h3 tabindex="-1">Recibimos tu solicitud</h3>'
+                + '<p>Tu código de seguimiento es <strong></strong>. Guardalo por cualquier consulta. Te contactamos dentro de las 24 horas hábiles.</p>'
+                + '<div class="arr-actions"><a class="btn btn-wa" target="_blank" rel="noopener"><i class="ri-whatsapp-line"></i> Escribinos por WhatsApp</a>'
+                + '<button type="button" class="btn btn-outline">Cerrar</button></div></div>';
+            body.querySelector('strong').textContent = res.code;
+            body.querySelector('.btn-wa').href = res.wa;
+            body.querySelector('.btn-outline').addEventListener('click', function () { dialog.close(); });
+            body.querySelector('h3').focus();
+            sent = true;
+        }
+
+        var sent = false;
+        document.addEventListener('click', function (e) {
+            var a = e.target.closest && e.target.closest('a[href="' + URL_ + '"]');
+            if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            if (!dialog) build();
+            dialog.showModal();
+            // Recargar el formulario si no está, o si ya se envió una solicitud
+            if (sent || !body.querySelector('form')) {
+                sent = false;
+                loadForm().catch(function () { location.href = URL_; });
+            }
+        });
+    }
+
     function init() {
+        initWithdrawModal();
         initWhatsApp();
         initTopbar();
         initHeader();
         initHeroVideo();
         initReveal();
         initTouchCards();
+        initHomeProducts();
         initForm();
         var year = document.getElementById('year');
         if (year) year.textContent = new Date().getFullYear();

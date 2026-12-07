@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css">
-    <link rel="stylesheet" href="assets/css/site.css?v=17">
+    <link rel="stylesheet" href="assets/css/site.css?v=24">
 
     <script type="application/ld+json">
     {
@@ -49,7 +49,7 @@
         ]
     }
     </script>
-    <script defer src="assets/js/site.js?v=17"></script>
+    <script defer src="assets/js/site.js?v=24"></script>
 </head>
 
 <body>
@@ -72,6 +72,7 @@
             <nav class="nav" id="nav" aria-label="Principal">
                 <ul>
                     <li><a href="#productos">Productos</a></li>
+                    <li><a href="/tienda/">Tienda</a></li>
                     <li><a href="#servicios">Servicios</a></li>
                     <li><a href="#como-comprar">Cómo comprar</a></li>
                     <li><a href="#nosotros">Nosotros</a></li>
@@ -133,11 +134,12 @@
                 </div>
 
                 <!--
-                    Para agregar un producto: copiá un <article class="product"> completo y cambiá
-                    imagen, etiqueta, ficha, precio y el texto de data-wa (mensaje precargado de WhatsApp).
-                    Etiquetas: tag-sale (descuento, rojo) y tag (neutra) para "Oferta", "Más económica", etc.
+                    Los productos se cargan desde la tienda (panel /admin/): site.js pide a
+                    /tienda/destacados.php hasta 4 publicados (primero los destacados) y reemplaza
+                    estas tarjetas. Las de abajo quedan solo como respaldo mientras la tienda no
+                    tenga productos publicados, o si el servidor no responde.
                 -->
-                <div class="product-grid">
+                <div class="product-grid" id="homeProducts">
 
                     <article class="product" id="prod-1">
                         <div class="product-media">
@@ -154,7 +156,7 @@
                                 <div><dt>Garantía</dt><dd>3 meses</dd></div>
                             </dl>
                             <p class="price"><span class="price-now">$210.000</span> <s class="price-was"><span class="sr-only">Antes </span>$250.000</s></p>
-                            <a class="btn btn-wa btn-block" href="#contacto" data-wa="¡Hola Only Comp! Me interesa la PC i5 2da/3ra gen · 16 GB · 500 GB HDD ($210.000). ¿Tienen stock?"><i class="ri-whatsapp-line"></i> Consultar</a>
+                            <a class="btn btn-primary btn-block" href="/tienda/">Ver en la tienda</a>
                         </div>
                     </article>
 
@@ -172,7 +174,7 @@
                                 <div><dt>Garantía</dt><dd>3 meses</dd></div>
                             </dl>
                             <p class="price"><span class="price-now">$290.000</span></p>
-                            <a class="btn btn-wa btn-block" href="#contacto" data-wa="¡Hola Only Comp! Me interesa la PC i5 2da/3ra gen · 16 GB · SSD ($290.000). ¿Tienen stock?"><i class="ri-whatsapp-line"></i> Consultar</a>
+                            <a class="btn btn-primary btn-block" href="/tienda/">Ver en la tienda</a>
                         </div>
                     </article>
 
@@ -191,7 +193,7 @@
                                 <div><dt>Garantía</dt><dd>3 meses</dd></div>
                             </dl>
                             <p class="price"><span class="price-now">$250.000</span></p>
-                            <a class="btn btn-wa btn-block" href="#contacto" data-wa="¡Hola Only Comp! Me interesa la PC i5 4ta gen · 16 GB · 500 GB HDD ($250.000). ¿Tienen stock?"><i class="ri-whatsapp-line"></i> Consultar</a>
+                            <a class="btn btn-primary btn-block" href="/tienda/">Ver en la tienda</a>
                         </div>
                     </article>
 
@@ -210,11 +212,13 @@
                                 <div><dt>Garantía</dt><dd>3 meses</dd></div>
                             </dl>
                             <p class="price"><span class="price-now">$180.000</span></p>
-                            <a class="btn btn-wa btn-block" href="#contacto" data-wa="¡Hola Only Comp! Me interesa la PC i5 2da/3ra gen · 8 GB · 500 GB HDD ($180.000). ¿Tienen stock?"><i class="ri-whatsapp-line"></i> Consultar</a>
+                            <a class="btn btn-primary btn-block" href="/tienda/">Ver en la tienda</a>
                         </div>
                     </article>
 
                 </div>
+
+                <p class="store-more"><a class="btn btn-outline btn-lg" href="/tienda/">Ver todos en la tienda</a></p>
 
                 <div class="custom-cta">
                     <div>
@@ -281,8 +285,8 @@
                         <p>Mirá el catálogo o contanos qué necesitás y te recomendamos la mejor opción para tu presupuesto.</p>
                     </li>
                     <li>
-                        <h3>Escribinos</h3>
-                        <p>Consultá por WhatsApp o por el formulario. Confirmamos stock, precio y forma de pago.</p>
+                        <h3>Pagá online o escribinos</h3>
+                        <p>Comprá en la tienda con Mercado Pago (tarjeta, débito, dinero en cuenta o efectivo) o por transferencia, o consultá por WhatsApp y coordinamos el pago.</p>
                     </li>
                     <li>
                         <h3>Recibilo</h3>
@@ -381,6 +385,7 @@
                 <div>
                     <h4>Servicios</h4>
                     <ul>
+                        <li><a href="/tienda/">Tienda online</a></li>
                         <li><a href="#productos">Equipos remanufacturados</a></li>
                         <li><a href="#servicios">Reparación de PCs</a></li>
                         <li><a href="#servicios">Armado a medida</a></li>
@@ -397,6 +402,11 @@
                     </ul>
                 </div>
             </div>
+            <nav class="footer-legal" aria-label="Información legal">
+                <a href="/tienda/arrepentimiento.php">Botón de arrepentimiento</a>
+                <a href="/tienda/garantia.php">Garantía y devoluciones</a>
+                <a href="https://www.argentina.gob.ar/produccion/defensadelconsumidor/formulario" target="_blank" rel="noopener">Defensa de las y los consumidores. Para reclamos ingresá acá</a>
+            </nav>
             <p class="footer-bottom">© <span id="year">2026</span> Only Comp. Todos los derechos reservados.</p>
         </div>
     </footer>

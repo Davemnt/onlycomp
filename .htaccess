@@ -5,6 +5,21 @@
 <FilesMatch "\.(htaccess|htpasswd|ini|log|sh|sql|txt|tar|gz)$">
     Require all denied
 </FilesMatch>
+# ...excepto robots.txt, que los buscadores (Google) tienen que poder leer
+<Files "robots.txt">
+    Require all granted
+</Files>
+
+# Tienda: credenciales (.env) y base de datos nunca accesibles desde el navegador
+<FilesMatch "(^\.env|\.example|\.sqlite|\.sqlite-journal|\.sqlite-wal|\.sqlite-shm|\.bat|\.md)$">
+    Require all denied
+</FilesMatch>
+
+# Página de inicio: index.html en la raíz, index.php en /tienda/ y /admin/
+DirectoryIndex index.html index.php
+
+# Sin listado de carpetas
+Options -Indexes
 
 # Proteger archivos de configuración
 <Files "config.php">

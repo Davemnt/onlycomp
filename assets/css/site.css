@@ -284,6 +284,22 @@ button { font: inherit; color: inherit; }
 .price-now { color: var(--ink); font-size: 1.75rem; font-weight: 400; line-height: 1; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; }
 .price-was { color: var(--steel); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 
+/* Tarjetas que llevan a la tienda (inicio y /tienda/): el título es el link y su ::after cubre la tarjeta */
+.store-card { position: relative; }
+.store-card h3 a { color: inherit; }
+.store-card .card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.store-card:focus-within { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.store-card .card-link:focus-visible { outline: none; }
+.store-card .price { padding-bottom: 0.35rem; }
+.store-card.is-out .product-media img { filter: grayscale(1); opacity: 0.6; }
+.noimg { display: grid; place-items: center; width: 100%; height: 100%; color: var(--steel); font-size: var(--fs-sm); background: var(--paper); }
+.stock-note { color: var(--steel); font-size: var(--fs-xs); font-family: var(--font-cond); }
+.stock-note.is-few { color: var(--accent); }
+.store-card .card-cta { margin-top: 1rem; }
+@media (hover: hover) and (pointer: fine) { .store-card:hover .card-cta { background: var(--ink-2); } }
+.store-card:active .card-cta, .store-card.is-pressed .card-cta { transform: scale(0.97); }
+.store-more { margin-top: 2.5rem; }
+
 /* Producto al que se llega por un link #prod-N */
 .product:target { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
 
@@ -348,6 +364,67 @@ button { font: inherit; color: inherit; }
 .field input[aria-invalid="true"], .field textarea[aria-invalid="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
 .field-full { grid-column: 1 / -1; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.field select {
+    width: 100%; height: 50px; padding: 0 0.95rem;
+    background: var(--white); color: var(--ink);
+    border: 1px solid var(--rule-strong); border-radius: var(--radius);
+    font: inherit; font-size: 1rem;
+}
+.field select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+
+/* ---------- Botón de arrepentimiento: formulario (ventana y página) ---------- */
+.arr-note {
+    display: flex; gap: 0.6rem; margin-bottom: 1.5rem; padding: 0.85rem 1rem;
+    background: var(--paper); border: 1px solid var(--rule); border-radius: var(--radius);
+    color: var(--text); font-size: var(--fs-sm); line-height: 1.55;
+}
+.arr-note i { flex: none; color: var(--accent); font-size: 1.15rem; line-height: 1.3; }
+.arr-received { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin: 0; padding: 0; border: 0; }
+.arr-received legend { float: left; margin: 0 0.5rem 0 0; padding: 0; color: var(--ink); font-size: var(--fs-sm); font-weight: 500; }
+.arr-received label { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; margin: 0; color: var(--text); font-size: 1rem; font-weight: 400; cursor: pointer; }
+.arr-received input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.arr-form .field textarea { min-height: 96px; }
+.arr-form [data-arr-errors] { margin-bottom: 1.25rem; padding: 0.9rem 1rem; background: #fbefef; border: 1px solid #ecc4c4; border-radius: var(--radius); color: #9c2424; font-size: var(--fs-sm); }
+.arr-form [data-arr-errors] ul { padding-left: 1.1rem; list-style: disc; }
+.arr-form [hidden] { display: none; }
+
+/* Ventana */
+.arr-modal {
+    width: min(760px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0;
+    background: var(--white); color: var(--text); border: 0; border-radius: var(--radius);
+    box-shadow: 0 24px 64px rgba(15, 27, 45, 0.28);
+}
+.arr-modal::backdrop { background: rgba(15, 27, 45, 0.55); }
+html:has(.arr-modal[open]) { overflow: hidden; }
+.arr-head {
+    position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1.1rem 1.5rem; background: var(--white); border-bottom: 1px solid var(--rule);
+}
+.arr-head h2 { color: var(--ink); font-size: var(--fs-1); font-weight: 500; letter-spacing: -0.01em; }
+.arr-close {
+    display: grid; place-items: center; width: 44px; height: 44px; margin-right: -0.6rem;
+    background: none; border: 0; border-radius: var(--radius); color: var(--ink); font-size: 1.5rem; cursor: pointer;
+}
+.arr-close:hover { background: var(--paper); }
+.arr-body { padding: 1.5rem; }
+.arr-loading { padding: 2rem 0; color: var(--steel); text-align: center; }
+.arr-done { padding: 0.5rem 0; text-align: center; }
+.arr-done .arr-ok { display: inline-grid; place-items: center; width: 56px; height: 56px; margin-bottom: 1rem; border-radius: 50%; background: #edf7f1; color: #17683a; font-size: 1.6rem; }
+.arr-done h3 { color: var(--ink); font-size: var(--fs-2, 1.5rem); font-weight: 400; letter-spacing: -0.02em; }
+.arr-done p { max-width: 46ch; margin: 0.75rem auto 0; color: var(--steel); }
+.arr-done strong { color: var(--ink); letter-spacing: 0.02em; }
+.arr-done .arr-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+    .arr-modal[open] { animation: arr-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .arr-modal[open]::backdrop { animation: arr-fade 0.22s ease; }
+}
+@keyframes arr-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+@keyframes arr-fade { from { opacity: 0; } }
+@media (max-width: 640px) {
+    .arr-modal { width: 100%; max-width: none; max-height: 100dvh; height: 100dvh; border-radius: 0; }
+    .arr-head { padding: 0.75rem 1rem; }
+    .arr-body { padding: 1.25rem 1rem; }
+}
 .form-msg { grid-column: 1 / -1; padding: 0.9rem 1rem; border-radius: var(--radius); font-size: var(--fs-sm); }
 .form-msg[hidden] { display: none; }
 .form-msg { transition: opacity 0.2s ease, transform 0.25s var(--ease-out); }
@@ -371,6 +448,11 @@ button { font: inherit; color: inherit; }
 .footer h4 { margin-bottom: 1rem; color: #fff; font-size: var(--fs-sm); font-weight: 500; }
 .footer li + li { margin-top: 0.5rem; }
 .footer ul a { transition: color 0.15s ease; }
+/* Links legales de la tienda (botón de arrepentimiento, garantía, defensa del consumidor) */
+.footer-legal { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 3rem; font-size: var(--fs-xs); }
+.footer-legal a { color: rgba(255, 255, 255, 0.78); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 3px; transition: color 0.15s ease; }
+@media (hover: hover) and (pointer: fine) { .footer-legal a:hover { color: #fff; } }
+.footer-legal + .footer-bottom { margin-top: 1.5rem; }
 @media (hover: hover) and (pointer: fine) { .footer ul a:hover { color: #fff; } }
 .footer-bottom { margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.12); font-size: var(--fs-xs); }
 
@@ -410,13 +492,14 @@ button { font: inherit; color: inherit; }
     to   { clip-path: inset(-25% -5% -25% -5%); transform: none; }
 }
 
-/* Entrada del hero: corre una sola vez al cargar y termina en ~1 s */
+/* Entrada del hero del inicio: corre una sola vez al cargar y termina en ~1 s.
+   Los selectores van con .hero para no animar los .hero-actions que reutiliza la tienda. */
 @media (prefers-reduced-motion: no-preference) {
     .hero-screen  { animation: power-on 1.2s var(--ease-out) backwards; }
-    .hero-place   { animation: fade-up 0.5s var(--ease-out) backwards; }
+    .hero .hero-place   { animation: fade-up 0.5s var(--ease-out) backwards; }
     .hero h1      { animation: print-in 0.8s var(--ease-out) 0.05s backwards; }
-    .hero-lead    { animation: fade-up 0.55s var(--ease-out) 0.2s backwards; }
-    .hero-actions { animation: fade-up 0.55s var(--ease-out) 0.26s backwards; }
+    .hero .hero-lead    { animation: fade-up 0.55s var(--ease-out) 0.2s backwards; }
+    .hero .hero-actions { animation: fade-up 0.55s var(--ease-out) 0.26s backwards; }
     .hero-visual  { animation: settle 0.7s var(--ease-out) 0.1s backwards; }
     .stats::before { animation: draw 0.7s var(--ease-out) 0.32s backwards; }
     .stat { animation: fade-up 0.5s var(--ease-out) 0.42s backwards; }
