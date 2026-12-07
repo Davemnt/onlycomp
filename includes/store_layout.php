@@ -5,7 +5,7 @@
  */
 declare(strict_types=1);
 
-const ASSET_VERSION = '25';
+const ASSET_VERSION = '31';
 
 /**
  * @param array $meta ['title','description','canonical','image','noindex','og_type','head']

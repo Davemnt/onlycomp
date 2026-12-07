@@ -419,7 +419,100 @@
         });
     }
 
+    // ---------- Fiestas: decoración automática del 1/12 al 6/1 ----------
+    // Para probarla fuera de fecha: agregar ?fiestas a la dirección.
+    function initFiestas() {
+        var d = new Date();
+        var on = d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 6) || /[?&]fiestas\b/.test(location.search);
+        if (!on) return;
+        document.documentElement.classList.add('fiestas');
+        var header = document.getElementById('header');
+        if (header && !header.querySelector('.garland')) {
+            var g = document.createElement('div');
+            g.className = 'garland';
+            g.setAttribute('aria-hidden', 'true');
+            header.appendChild(g);
+        }
+        // Bolas colgando a los costados: [lado, distancia al borde, largo del hilo, color]
+        if (header && !header.querySelector('.baubles')) {
+            var b = document.createElement('div');
+            b.className = 'baubles';
+            b.setAttribute('aria-hidden', 'true');
+            [['left', 34, 34, 'b1'], ['left', 88, 86, 'b2'], ['left', 142, 52, 'b3'],
+             ['right', 34, 60, 'b3'], ['right', 88, 28, 'b1'], ['right', 142, 96, 'b2']].forEach(function (o) {
+                var ball = document.createElement('i');
+                ball.className = o[3];
+                ball.style[o[0]] = o[1] + 'px';
+                ball.style.setProperty('--len', o[2] + 'px');
+                b.appendChild(ball);
+            });
+            header.appendChild(b);
+        }
+        if (!document.querySelector('.xmas-gifts')) {
+            var gifts = document.createElement('div');
+            gifts.className = 'xmas-gifts';
+            gifts.setAttribute('aria-hidden', 'true');
+            document.body.appendChild(gifts);
+        }
+        if (!document.querySelector('.xmas-tree')) {
+            var t = document.createElement('div');
+            t.className = 'xmas-tree';
+            t.setAttribute('aria-hidden', 'true');
+            t.innerHTML = '<svg viewBox="0 0 64 92" xmlns="http://www.w3.org/2000/svg">'
+                + '<ellipse cx="32" cy="88" rx="22" ry="3" fill="rgba(15,27,45,.18)"/>'
+                + '<rect x="27" y="74" width="10" height="13" rx="2" fill="#7a4b2a"/>'
+                + '<path d="M32 44 L60 78 H4 Z" fill="#1f6b3d"/>'
+                + '<path d="M32 28 L54 60 H10 Z" fill="#2b8049"/>'
+                + '<path d="M32 12 L47 40 H17 Z" fill="#36955a"/>'
+                + '<path d="M14 60 Q32 70 52 58" fill="none" stroke="#f2c14e" stroke-width="1.6"/>'
+                + '<path d="M20 40 Q32 48 45 38" fill="none" stroke="#f2c14e" stroke-width="1.4"/>'
+                + '<circle class="orn" cx="24" cy="36" r="2.6" fill="#e2453c"/>'
+                + '<circle class="orn" cx="38" cy="31" r="2.4" fill="#4fa8e0"/>'
+                + '<circle class="orn" cx="20" cy="54" r="2.8" fill="#f2c14e"/>'
+                + '<circle class="orn" cx="41" cy="52" r="2.8" fill="#e2453c"/>'
+                + '<circle class="orn" cx="31" cy="60" r="2.6" fill="#4fa8e0"/>'
+                + '<circle class="orn" cx="14" cy="73" r="3" fill="#e2453c"/>'
+                + '<circle class="orn" cx="28" cy="71" r="2.8" fill="#f2c14e"/>'
+                + '<circle class="orn" cx="47" cy="70" r="3" fill="#4fa8e0"/>'
+                + '<path class="star" d="M32 1.5 L34.6 8 L41.5 8.3 L36.1 12.6 L38 19.3 L32 15.4 L26 19.3 L27.9 12.6 L22.5 8.3 L29.4 8 Z" fill="#f2c14e"/>'
+                + '</svg>';
+            document.body.appendChild(t);
+        }
+        // Destellos cayendo en la sección principal (posiciones fijas: sin cálculos por cuadro)
+        var stage = document.querySelector('.hero-stage');
+        if (stage && !stage.querySelector('.hero-snow')) {
+            var snow = document.createElement('div');
+            snow.className = 'hero-snow';
+            snow.setAttribute('aria-hidden', 'true');
+            var html = '';
+            for (var k = 0; k < 22; k++) {
+                var left = (k * 47) % 100, size = 3 + (k % 4), dur = 10 + (k * 7) % 9, delay = -((k * 13) % 17);
+                var drift = ((k % 5) - 2) * 18;
+                html += '<i class="' + (k % 6 === 0 ? 'gold' : '') + '" style="left:' + left + '%;--s:' + size + 'px;--d:' + dur
+                    + 's;--delay:' + delay + 's;--x:' + drift + 'px"></i>';
+            }
+            snow.innerHTML = html;
+            stage.appendChild(snow);
+        }
+        // Saludo en el pie
+        var bottom = document.querySelector('.footer-bottom');
+        if (bottom && !document.querySelector('.fiestas-footer')) {
+            var greet = document.createElement('p');
+            greet.className = 'fiestas-footer';
+            greet.textContent = '🎄 ¡Felices fiestas! Gracias por acompañarnos este año.';
+            bottom.parentNode.insertBefore(greet, bottom);
+        }
+        var msg = document.querySelector('#topbar span');
+        if (msg && !msg.querySelector('.fiestas-msg')) {
+            var s = document.createElement('b');
+            s.className = 'fiestas-msg';
+            s.textContent = '¡Felices fiestas! ';
+            msg.insertBefore(s, msg.firstChild);
+        }
+    }
+
     function init() {
+        initFiestas();
         initWithdrawModal();
         initWhatsApp();
         initTopbar();
